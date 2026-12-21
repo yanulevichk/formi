@@ -776,14 +776,35 @@
     var d = document.documentElement, demo = document.getElementById('demo');
     if (!demo) return;
     var parts = [document.getElementById('letter'), document.getElementById('phone')];
-    if (d.classList.contains('anim') && 'IntersectionObserver' in window) {
+    if (d.classList.contains('anim')) {
       // письмо и экран включаются по отдельности: на телефоне они стоят друг под другом
-      var io = new IntersectionObserver(function (list) {
-        list.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('is-on'); io.unobserve(e.target); }
+      var left = parts.slice(), io = null, tick = 0;
+      var on = function (el) {
+        el.classList.add('is-on');
+        left = left.filter(function (x) { return x !== el; });
+        if (io) io.unobserve(el);
+        if (!left.length && tick) { clearInterval(tick); tick = 0; }
+      };
+      // пора показывать: видно 40% части — или она уже заняла пол-экрана (длинная часть на низком экране, крупный шрифт)
+      var seen = function (visible, total) {
+        return total > 0 && visible > 0 && (visible / total >= 0.4 || visible >= (window.innerHeight || 0) * 0.5);
+      };
+      if ('IntersectionObserver' in window) {
+        io = new IntersectionObserver(function (list) {
+          list.forEach(function (e) {
+            if (e.isIntersecting && seen(e.intersectionRect.height, e.boundingClientRect.height)) on(e.target);
+          });
+        }, { threshold: [0, 0.1, 0.2, 0.3, 0.4] });
+        parts.forEach(function (p) { io.observe(p); });
+      }
+      // страховка: ответы не должны остаться невидимыми. Раз в полсекунды проверяем сами, пока обе части не показаны
+      tick = setInterval(function () {
+        var vh = window.innerHeight || 0;
+        left.slice().forEach(function (el) {
+          var b = el.getBoundingClientRect();
+          if (seen(Math.min(b.bottom, vh) - Math.max(b.top, 0), b.height)) on(el);
         });
-      }, { threshold: 0.4 });
-      parts.forEach(function (p) { io.observe(p); });
+      }, 500);
     } else {
       parts.forEach(function (p) { p.classList.add('is-on'); });
     }
