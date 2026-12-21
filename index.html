@@ -120,6 +120,25 @@
   .burger i:last-child{top:25px}
   /* тихие кнопки отвечают на нажатие сразу — лёгкой подсветкой */
   .hdr__login:active,.burger:active,.bar__photo:active{background:rgba(244,246,248,.1)}
+  /* кнопка меню: две полоски складываются в крестик на том же месте */
+  .burger i{transition:transform .3s var(--ease)}
+  .hdr.is-open .burger i:first-child{transform:translateY(4px) rotate(45deg)}
+  .hdr.is-open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
+  /* меню на телефоне и планшете: один столбец, раскрывается из-под кнопки; висит над страницей, поэтому с тенью */
+  .menu{position:absolute;top:calc(100% + var(--edge));left:0;right:0;display:grid;gap:2px;padding:var(--hdr-pad);border-radius:var(--r-hdr);background:var(--surface);
+    box-shadow:0 24px 48px -20px rgba(0,0,0,.85);transform-origin:calc(100% - var(--hdr-pad) - 22px) 0;
+    opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);
+    transition:opacity .2s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+  .hdr.is-open .menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .menu a,.menu__soon{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 14px;border-radius:var(--r-sm);font-size:1rem;font-weight:500;color:var(--ink)}
+  .menu a{transition:background .12s}
+  .menu a:active{background:rgba(244,246,248,.1)}
+  .menu a:focus-visible{outline-offset:-2px}
+  @media (hover:hover){.menu a:hover{background:rgba(244,246,248,.06)}}
+  /* разделы, которых на сайте ещё нет: видны, но не нажимаются */
+  .menu__soon{color:rgba(244,246,248,.5)}
+  .menu__soon small{font-size:.8125rem}
+  @media (min-width:640px){.menu{left:auto;width:320px}}
 
   /* первый экран. Телефон: кадр — скруглённая карточка сверху, текст под ней.
      В кадре лежат друг на друге: фотография (она же конец ролика) и сам ролик. */
@@ -228,7 +247,9 @@
   @media (prefers-reduced-motion:reduce){
     :root:not(.force-motion) .hero__shot,:root:not(.force-motion) .cta .btn::before,:root:not(.force-motion) .bar{animation:none}
     :root:not(.force-motion) :is(.hero__body > :not(.head),.head h1){animation:fade .3s backwards}
-    :root:not(.force-motion) .hdr{transition:none}
+    :root:not(.force-motion) .hdr,:root:not(.force-motion) .burger i{transition:none}
+    :root:not(.force-motion) .menu{transform:none;transition:opacity .15s linear,visibility 0s .15s}
+    :root:not(.force-motion) .hdr.is-open .menu{transition-delay:0s}
     :root:not(.force-motion) .btn::before,:root:not(.force-motion) .btn__ink{transform:none}
     :root:not(.force-motion) .btn__ink i{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0;transform:none;animation:flash .35s forwards}
   }
@@ -327,7 +348,7 @@
   }
   @media (min-width:1120px){
     .hdr__nav{display:flex}
-    .burger{display:none}
+    .burger,.menu{display:none}
   }
 
   /* ═════ Блок 2. «Как это работает» ═════
@@ -465,8 +486,13 @@
   <div class="hdr__right">
     <a class="hdr__login" href="#">Войти</a>
     <a class="btn hdr__cta" href="#">Разобрать ситуацию</a>
-    <button class="burger" type="button" aria-label="Открыть меню"><i></i><i></i></button>
+    <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
+  <nav class="menu" id="menu" aria-label="Меню">
+    <a href="#how">Как это работает</a>
+    <span class="menu__soon">Цены <small>скоро</small></span>
+    <span class="menu__soon">Вопросы и ответы <small>скоро</small></span>
+  </nav>
 </header>
 
 <main>
@@ -601,10 +627,31 @@
   (function () {
     var h = document.getElementById('hdr');
     var last = window.scrollY;
+    // меню на телефоне: открывает и закрывает одна и та же кнопка
+    var burger = h.querySelector('.burger'), openY = 0;
+    function setMenu(open, refocus) {
+      if (h.classList.contains('is-open') === open) return;
+      h.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      if (open) { openY = window.scrollY; h.classList.remove('is-hidden'); }
+      else if (refocus) burger.focus();
+    }
+    burger.addEventListener('click', function () { setMenu(!h.classList.contains('is-open')); });
+    // закрывается: после перехода по ссылке, по Esc, по нажатию мимо шапки, при прокрутке и на широком экране
+    h.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false, true); });
+    document.addEventListener('pointerdown', function (e) { if (!h.contains(e.target)) setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1120) setMenu(false); });
     // шапка: тень после прокрутки; вниз — уезжает, вверх — возвращается
     function f() {
       var y = window.scrollY;
       h.classList.toggle('is-scrolled', y > 8);
+      // пока меню открыто, шапка не прячется; прокрутили дальше — меню закрывается само
+      if (h.classList.contains('is-open')) {
+        if (Math.abs(y - openY) <= 24) { last = y; return; }
+        setMenu(false);
+      }
       if (Math.abs(y - last) > 6) {
         h.classList.toggle('is-hidden', y > last && y > 160);
         last = y;
