@@ -19,6 +19,7 @@
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !d.classList.contains('force-motion');
     var save = navigator.connection && navigator.connection.saveData;
     d.classList.add(!calm && !save && !/[?&]nofilm\b/.test(q) ? 'film' : 'plain');
+    if (!calm) d.classList.add('anim');   /* можно показывать движение ниже первого экрана */
   })();
 </script>
 <style>
@@ -328,6 +329,126 @@
     .hdr__nav{display:flex}
     .burger{display:none}
   }
+
+  /* ═════ Блок 2. «Как это работает» ═════
+     На первом экране три вещи («что от вас хотят», «к какому числу», «каких бумаг не хватает») были обещанием —
+     здесь они показаны на одном письме: бумага из ужонда и то же письмо в Formi.
+     Ниже — весь путь по шагам: видно, что мы ведём до решения, и честно виден шаг, который человек делает сам.
+     Правила из разборов Балашова: показать сам продукт и его результат (62, 63); один яркий цвет — только для главного (17, 27);
+     тень только у того, что лежит над страницей (22); текст по левому краю (49); внешнее скругление = внутреннее + отступ (50). */
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  h2{margin:0;font:500 clamp(1.6rem,1.05rem + 2.2vw,2.9rem)/1.08 var(--display);letter-spacing:-.022em;text-wrap:balance}
+  h3{margin:0;font:500 clamp(1.25rem,1.02rem + .95vw,1.8rem)/1.14 var(--display);letter-spacing:-.018em;text-wrap:balance}
+  mark{background:none;color:inherit}
+  .how{padding:64px var(--pad) 40px;overflow-x:clip;scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2)}
+  .how__in{max-width:1160px;margin:0 auto}
+  .how__sub{margin:14px 0 0;max-width:44ch;color:rgba(244,246,248,.84);font-size:clamp(1.02rem,1rem + .25vw,1.18rem);line-height:1.55;text-wrap:pretty}
+
+  /* пример: письмо и то же письмо в Formi. Оба лежат прямо на фоне страницы, без общей подложки */
+  .demo{display:grid;gap:32px;margin-top:36px}
+  .demo__col{margin:0;min-width:0}
+  .demo figcaption{margin-top:14px;color:var(--muted);font-size:.9rem;line-height:1.4}
+
+  /* письмо — бумага: единственная светлая вещь на странице, поэтому глаз идёт сначала к ней.
+     Шрифт как в настоящих письмах ужонда (Times), в нём есть польские буквы. Личные данные — серые полоски */
+  .letter{--mk:rgba(68,180,255,.4);padding:22px 20px 24px;border-radius:5px;background:#efece5;color:#1d252e;
+    font:400 14px/1.5 "Times New Roman",Times,"Liberation Serif","Noto Serif",serif;
+    box-shadow:0 26px 44px -26px rgba(0,0,0,.85);transform:rotate(-1deg)}
+  .letter p{margin:0}
+  .letter p + p,.letter .letter__list,.letter .letter__list + p{margin-top:12px}
+  .letter__top{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;line-height:1.5}
+  .letter__top b{font-weight:700;letter-spacing:.02em}
+  .letter__top p + p{margin-top:0;white-space:nowrap}
+  .letter .letter__to{margin:18px 0 0 54%;font-size:12.5px;line-height:1.7}
+  .letter .letter__h{margin-top:22px;text-align:center;font-weight:700;font-size:17px;letter-spacing:.14em}
+  .letter ol{margin:4px 0 0;padding:0 0 0 1.5em}
+  .letter .letter__sign{margin-top:20px;text-align:right}
+  .x{display:inline-block;height:.62em;border-radius:2px;background:rgba(29,37,46,.17)}
+  /* три места, ради которых письмо стоит читать: проведены голубым маркером */
+  .mk{margin:0 -.2em;padding:.06em .2em;border-radius:3px;white-space:nowrap;background:linear-gradient(var(--mk),var(--mk)) 0 0/100% 100% no-repeat}
+
+  /* то же письмо в Formi. На телефоне — просто экран, без рамки телефона (телефон в телефоне не нужен) */
+  /* скругления по правилу «внешнее = внутреннее + отступ»: плашка 10 + поле 16 = экран 26 */
+  .phone{border:1px solid var(--line);border-radius:26px;background:var(--graphite-2)}
+  .phone__scr{padding:20px 16px 22px}
+  .phone__t{margin:0 0 16px;font:500 1.1rem/1.2 var(--display);letter-spacing:-.01em}
+  .ans{transition:opacity .2s}
+  .ans + .ans{margin-top:20px}
+  .plate{display:inline-flex;align-items:center;gap:7px;margin:0;padding:7px 11px 7px 8px;border-radius:10px;background:var(--surface);font:500 13px/1 var(--font);color:var(--ink)}
+  .plate svg{width:14px;height:14px;flex:none}
+  .ans__main{margin:10px 0 0;font-size:1rem;line-height:1.45}
+  .ans__more{margin:6px 0 0;color:var(--muted);font-size:.875rem;line-height:1.45}
+  .todo{list-style:none;display:grid;gap:8px;margin:10px 0 0;padding:0}
+  .todo li{position:relative;padding-left:26px;font-size:1rem;line-height:1.4}
+  .todo li::before{content:"";position:absolute;left:0;top:.18em;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #66727f}
+
+  /* весь путь: семь шагов по порядку, поэтому номера здесь по делу.
+     Шаг, который человек делает сам, — кружок без заливки. Последний, решение, — голубой с галочкой */
+  .path{display:grid;gap:28px;margin-top:64px}
+  .path__sub{margin:12px 0 0;max-width:34ch;color:rgba(244,246,248,.82);line-height:1.55;text-wrap:pretty}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{position:relative;counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:16px;padding-bottom:22px}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{content:counter(s);grid-row:1/span 2;align-self:start;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--surface);
+    font:600 .9rem/1 var(--font);font-variant-numeric:tabular-nums}
+  .steps li::after{content:"";position:absolute;left:17.5px;top:42px;bottom:6px;width:1px;background:var(--line)}
+  .steps li:last-child::after{content:none}
+  .steps b{grid-column:2;font-weight:600;font-size:1.06rem;line-height:36px}
+  .steps li > span{grid-column:2;color:rgba(244,246,248,.82);font-size:1rem;line-height:1.5;text-wrap:pretty}
+  .steps .is-you::before{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .steps .is-end::before{content:"";background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%230c141c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.4l3 3 6-6.6'/%3E%3C/svg%3E") center/18px no-repeat}
+
+  /* большой телефон и узкий планшет: письмо и экран не растягиваются во всю ширину — лист остаётся листом */
+  @media (min-width:560px){
+    .demo__col{max-width:480px}
+  }
+  /* с 700px они уже помещаются рядом: слева бумага, справа то же самое в Formi */
+  @media (min-width:700px){
+    .demo{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:28px}
+    .demo__col{max-width:none}
+  }
+  @media (min-width:860px){
+    .how{padding:104px clamp(28px,3.6vw,64px) 72px}
+    /* пара стоит от левого края, под заголовком — как и весь текст страницы */
+    .demo{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(36px,5vw,64px);margin-top:56px}
+    .demo__col--letter{width:min(100%,560px)}
+    .demo__col--phone{width:min(100%,340px)}
+    .letter{padding:30px 30px 32px;font-size:15px;transform:rotate(-2.2deg)}
+    .letter__top,.letter .letter__to{font-size:13.5px}
+    .letter .letter__h{font-size:19px}
+    /* рамка телефона: плашка 10 + поле 18 = экран 28; экран 28 + корпус 10 = 38 */
+    .phone{padding:10px;border-radius:38px;background:#1a232d;box-shadow:0 34px 60px -34px rgba(0,0,0,.9)}
+    .phone__scr{padding:28px 18px 26px;border-radius:28px;background:var(--graphite-2)}
+    .path{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:start;gap:clamp(40px,6vw,96px);margin-top:112px}
+  }
+  @media (min-width:1040px){
+    .steps li{grid-template-columns:36px 10.5em minmax(0,1fr);padding-bottom:18px}
+    .steps li::before{grid-row:1}
+    .steps li::after{top:42px;bottom:6px}
+    .steps li > span{grid-column:3;padding-top:6px}
+  }
+  @media (min-width:1200px){
+    /* на широком экране лист крупнее: его текст должен читаться, а не быть картинкой */
+    .demo{grid-template-columns:560px 360px;justify-content:start;gap:clamp(72px,7vw,112px)}
+    .demo__col--phone{width:360px}
+    .letter{padding:36px 36px 38px;font-size:16px}
+    .letter__top,.letter .letter__to{font-size:14.5px}
+    .letter .letter__h{font-size:20px}
+  }
+
+  /* движение блока — один раз, когда пример доехал до экрана:
+     в письме по очереди проводятся маркером три места, на экране следом появляются три ответа.
+     Только если человек не просил меньше движения (класс anim); иначе всё видно сразу */
+  .anim .letter:not(.is-on) .mk{background-size:0 100%}
+  .anim .letter.is-on .mk{animation:mk-in .6s var(--ease) calc(var(--i)*.5s + .15s) backwards}
+  .anim .phone:not(.is-on) .ans{opacity:0}
+  .anim .phone.is-on .ans{animation:ans-in .55s var(--ease) calc(var(--i)*.5s + .45s) backwards}
+  @keyframes mk-in{from{background-size:0 100%}}
+  @keyframes ans-in{from{opacity:0;transform:translateY(12px)}}
+  /* мышь: наведение на место в письме или на ответ подсвечивает пару, остальное приглушается */
+  .demo.has-hot .ans:not(.is-hot){opacity:.45}
+  .demo.has-hot .mk:not(.is-hot){--mk:rgba(68,180,255,.15)}
+  .mk.is-hot{--mk:rgba(68,180,255,.72)}
 </style>
 </head>
 <body>
@@ -337,7 +458,7 @@
     <span>FOR<b>MI</b></span>
   </a>
   <nav class="hdr__nav" aria-label="Разделы">
-    <a href="#">Как это работает</a>
+    <a href="#how">Как это работает</a>
     <a href="#">Цены</a>
     <a href="#">Вопросы и ответы</a>
   </nav>
@@ -391,6 +512,81 @@
           <a class="link" href="#">Загрузить фото письма</a>
         </div>
         <p class="note">Первый разбор&nbsp;— бесплатно. Цена известна заранее. Мы&nbsp;частный сервис, не&nbsp;ужонд.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-h">
+    <div class="how__in">
+      <h2 id="how-h">Как это работает</h2>
+      <p class="how__sub">Покажем на&nbsp;одном письме: вот что приходит из&nbsp;ужонда&nbsp;— и&nbsp;вот что вы&nbsp;видите у&nbsp;нас.</p>
+
+      <div class="demo" id="demo">
+        <!-- пример письма: не копия настоящего бланка, без герба; личные данные заменены полосками -->
+        <figure class="demo__col demo__col--letter">
+          <div class="letter" id="letter" lang="pl">
+            <div class="letter__top">
+              <p><b>URZĄD WOJEWÓDZKI</b><br>Wydział Spraw Cudzoziemców<br>Znak sprawy: <i class="x" style="width:5.5em" aria-hidden="true"></i></p>
+              <p>Warszawa, dnia <i class="x" style="width:4em" aria-hidden="true"></i></p>
+            </div>
+            <p class="letter__to">Pan / Pani<br><i class="x" style="width:9em" aria-hidden="true"></i><br><i class="x" style="width:6.5em" aria-hidden="true"></i></p>
+            <p class="letter__h"><mark class="mk" data-k="what" style="--i:0">WEZWANIE</mark></p>
+            <p>Na podstawie art.&nbsp;64 §&nbsp;2 Kodeksu postępowania administracyjnego wzywam do uzupełnienia wniosku o&nbsp;udzielenie zezwolenia na pobyt czasowy <mark class="mk" data-k="when" style="--i:1">w&nbsp;terminie 7&nbsp;dni</mark> od dnia doręczenia niniejszego wezwania.</p>
+            <div class="letter__list">
+              <p><mark class="mk" data-k="docs" style="--i:2">Braki formalne</mark> wniosku:</p>
+              <ol>
+                <li>potwierdzenie uiszczenia opłaty skarbowej,</li>
+                <li>aktualna fotografia,</li>
+                <li>kserokopia wszystkich stron dokumentu podróży.</li>
+              </ol>
+            </div>
+            <p>Nieusunięcie braków w&nbsp;wyznaczonym terminie spowoduje pozostawienie wniosku bez rozpoznania.</p>
+            <p class="letter__sign"><i class="x" style="width:7em" aria-hidden="true"></i></p>
+          </div>
+          <figcaption>Пример письма. Данные выдуманы.</figcaption>
+        </figure>
+
+        <figure class="demo__col demo__col--phone">
+          <div class="phone" id="phone">
+            <div class="phone__scr">
+              <p class="phone__t">Что в&nbsp;письме</p>
+              <div class="ans" data-k="what" style="--i:0">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>Что от вас хотят</p>
+                <p class="ans__main">Донести недостающие бумаги к&nbsp;заявлению на&nbsp;карту побыту.</p>
+              </div>
+              <div class="ans" data-k="when" style="--i:1">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>К какому числу</p>
+                <p class="ans__main">За&nbsp;7&nbsp;дней с&nbsp;дня, когда вы&nbsp;получили письмо.</p>
+                <p class="ans__more">Получили 3&nbsp;марта&nbsp;— срок до&nbsp;10&nbsp;марта. Не&nbsp;успеете&nbsp;— заявление оставят без рассмотрения.</p>
+              </div>
+              <div class="ans" data-k="docs" style="--i:2">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>Каких бумаг не хватает</p>
+                <ul class="todo">
+                  <li>Квитанция об&nbsp;оплате сбора</li>
+                  <li>Свежая фотография</li>
+                  <li>Копия всех страниц паспорта</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <figcaption>То&nbsp;же письмо в&nbsp;Formi</figcaption>
+        </figure>
+      </div>
+
+      <div class="path">
+        <div>
+          <h3>Весь путь&nbsp;— от&nbsp;письма до&nbsp;решения</h3>
+          <p class="path__sub">Письмо&nbsp;— только начало. Мы&nbsp;остаёмся рядом, пока дело не&nbsp;закончится.</p>
+        </div>
+        <ol class="steps">
+          <li><b>Письмо</b><span>Загружаете фото письма или отвечаете на&nbsp;несколько вопросов.</span></li>
+          <li><b>План</b><span>Объясняем <span class="nb">по-русски</span>, что от&nbsp;вас хотят и&nbsp;к&nbsp;какому числу.</span></li>
+          <li><b>Документы</b><span>Собираем с&nbsp;вами нужные бумаги по&nbsp;списку.</span></li>
+          <li><b>Проверка</b><span>Смотрим, всё&nbsp;ли на&nbsp;месте, до&nbsp;того как вы&nbsp;понесёте бумаги.</span></li>
+          <li class="is-you"><b>Подаёте сами</b><span>В&nbsp;ужонд бумаги относите или отправляете вы. За&nbsp;вас мы&nbsp;не&nbsp;подаём и&nbsp;не&nbsp;подписываем.</span></li>
+          <li><b>Сроки</b><span>Напоминаем о&nbsp;каждом сроке, пока ужонд рассматривает дело.</span></li>
+          <li class="is-end"><b>Решение</b><span>Объясняем, что в&nbsp;решении и&nbsp;что делать дальше.</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -571,6 +767,38 @@
     ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (n) {
       window.addEventListener(n, function () { going ? end(true) : cancel(); }, { passive: true, once: true });
     });
+  })();
+</script>
+<script>
+  /* Блок «Как это работает»: один раз показать, как три места из письма становятся тремя ответами,
+     и связать пары наведением мыши. Без этого сценария блок целиком виден и так. */
+  (function () {
+    var d = document.documentElement, demo = document.getElementById('demo');
+    if (!demo) return;
+    var parts = [document.getElementById('letter'), document.getElementById('phone')];
+    if (d.classList.contains('anim') && 'IntersectionObserver' in window) {
+      // письмо и экран включаются по отдельности: на телефоне они стоят друг под другом
+      var io = new IntersectionObserver(function (list) {
+        list.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-on'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.4 });
+      parts.forEach(function (p) { io.observe(p); });
+    } else {
+      parts.forEach(function (p) { p.classList.add('is-on'); });
+    }
+    if (window.matchMedia && matchMedia('(hover:hover)').matches) {
+      var pairs = demo.querySelectorAll('[data-k]');
+      var hot = function (k) {
+        demo.classList.toggle('has-hot', !!k);
+        for (var i = 0; i < pairs.length; i++) pairs[i].classList.toggle('is-hot', !!k && pairs[i].getAttribute('data-k') === k);
+      };
+      demo.addEventListener('pointerover', function (e) {
+        var t = e.target.closest ? e.target.closest('[data-k]') : null;
+        hot(t ? t.getAttribute('data-k') : '');
+      });
+      demo.addEventListener('pointerleave', function () { hot(''); });
+    }
   })();
 </script>
 </body>
