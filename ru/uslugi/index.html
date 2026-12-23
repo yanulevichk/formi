@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Услуги Formi — чем помогаем и сколько стоит</title>
+<meta name="description" content="Карта побыту, CUKR, письма из ужонда. Полный список услуг Formi: какие дела берём, что входит в каждый тариф и что делаем на каждом этапе.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10161d">
+<link rel="preconnect" href="https://cdn.onlyfonts.ai" crossorigin>
+<link rel="stylesheet" href="https://cdn.onlyfonts.ai/css2?family=Unbounded:wght@400;500;600&family=Onest:wght@400;500;600&display=swap">
+<script>
+  /* Решаем до первой отрисовки, сколько движения показывать.
+     Ролик есть только на главной (data-film). Он не идёт, если человек просил меньше движения,
+     включена экономия трафика или в адресе есть ?nofilm.
+     Адрес с ?motion показывает полное движение и там, где анимации выключены в системе или в браузере;
+     выбор держится, пока открыта вкладка, чтобы не дописывать его на каждой странице. ?nomotion его снимает. */
+  (function () {
+    var d = document.documentElement, q = location.search, force = /[?&]motion\b/.test(q);
+    try {
+      if (/[?&]nomotion\b/.test(q)) sessionStorage.removeItem('formi-motion');
+      else if (force) sessionStorage.setItem('formi-motion', '1');
+      else force = sessionStorage.getItem('formi-motion') === '1';
+    } catch (e) {}
+    if (force) d.classList.add('force-motion');
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !force;
+    var save = navigator.connection && navigator.connection.saveData;
+    d.classList.add(d.hasAttribute('data-film') && !calm && !save && !/[?&]nofilm\b/.test(q) ? 'film' : 'plain');
+    d.classList.add('js');                /* сценарии работают: можно прятать то, что без них должно быть видно */
+    if (!calm) d.classList.add('anim');   /* можно показывать движение ниже первого экрана */
+  })();
+</script>
+<style>
+/* Formi — общие стили всех страниц: цвета, кнопки, шапка, меню, нижняя полоса, заголовки, плашки, шаги.
+   Разобрано из утверждённой страницы v4/site.html; порядок правил сохранён. */
+  :root{
+    --graphite:#10161d;
+    --graphite-2:#0b1016;
+    --surface:#18212b;
+    --ink:#f4f6f8;
+    --muted:#9aa5b1;
+    --line:#2c3743;
+    --accent:#44b4ff;
+    --accent-hi:#7ccbff;
+    --accent-ink:#0c141c;
+    --font:'Onest','Segoe UI',system-ui,sans-serif;
+    --display:'Unbounded','Arial Black',system-ui,sans-serif;
+    --edge:8px;       /* от края экрана до плашек */
+    --pad:16px;       /* поля текста */
+    --hdr-h:56px;
+    --hdr-pad:6px;
+    --r-sm:12px;      /* маленькие кнопки в шапке */
+    --r-hdr:18px;     /* 12 + 6 */
+    --r-ctl:16px;     /* главные кнопки */
+    --r-bar:24px;     /* 16 + 8 */
+    --r-card:24px;    /* кадр */
+    --ease:cubic-bezier(.22,1,.36,1);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--graphite);color:var(--ink);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* кнопки: залитая — одна на экран, остальные тише.
+     Отклик по ролику №20: под курсором кнопка чуть растёт и получает тень, при нажатии проседает
+     и тень уходит внутрь, из точки нажатия расходится волна — знак «нажатие принято».
+     Растёт и проседает подложка (::before), а сама кнопка стоит на месте: палец у края с неё не соскальзывает. */
+  .btn{--s:1;--lift:0;--press:0;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:56px;padding:0 1.7em;border:0;border-radius:var(--r-ctl);
+    background:none;color:var(--accent-ink);font:500 1rem/1 var(--font);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:color .3s var(--ease)}
+  .btn::before{content:"";position:absolute;inset:0;z-index:-2;border:1px solid var(--btn-line,transparent);border-radius:inherit;background:var(--btn-bg,var(--accent));
+    box-shadow:0 14px 28px -14px rgba(68,180,255,var(--lift)),inset 0 2px 6px rgba(8,14,20,var(--press));transform:scale(var(--s));
+    transition:transform .28s var(--ease),background .3s var(--ease),border-color .3s var(--ease),box-shadow .28s var(--ease)}
+  @media (hover:hover){
+    .btn:hover{--s:1.03;--lift:.75;--btn-bg:var(--accent-hi)}
+  }
+  .btn:active,.btn.is-down{--s:.97;--lift:0;--press:.34}
+  .btn:active::before,.btn:active .btn__ink,.btn.is-down::before,.btn.is-down .btn__ink{transition-duration:.11s}
+  /* волна: кружок растёт из точки нажатия, быстро стартует и плавно тормозит; гаснет только под конец, чтобы её было видно */
+  .btn__ink{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none;transform:scale(var(--s));transition:transform .28s var(--ease)}
+  .btn__ink i{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:translate(-50%,-50%) scale(0);animation:wave .6s cubic-bezier(.25,1,.5,1) forwards,wave-out .6s cubic-bezier(.6,0,.8,.2) forwards}
+  @keyframes wave{to{transform:translate(-50%,-50%) scale(1)}}
+  @keyframes wave-out{to{opacity:0}}
+  .link{display:inline-flex;align-items:center;min-height:56px;border-radius:8px;font-weight:500;color:#fff;
+    background:linear-gradient(currentColor,currentColor) 0 calc(50% + .8em)/100% 1px no-repeat;transition:background-size .5s var(--ease),opacity .12s}
+  .link:hover{background-position:100% calc(50% + .8em);background-size:0 1px}
+  .link:active{opacity:.7}
+
+  /* шапка — отдельная скруглённая плашка, висит над страницей */
+  .hdr{position:fixed;z-index:50;top:calc(var(--edge) + env(safe-area-inset-top,0px));left:var(--edge);right:var(--edge);height:var(--hdr-h);
+    display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--hdr-pad) 0 16px;border-radius:var(--r-hdr);background:var(--surface);
+    transition:transform .35s var(--ease),background .4s var(--ease),box-shadow .4s var(--ease)}
+  .hdr.is-scrolled{box-shadow:0 16px 32px -20px rgba(0,0,0,.75)}
+  .hdr.is-hidden{transform:translateY(calc(-100% - var(--edge) - 16px))}
+  .logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;border-radius:10px;font:600 19px/1 var(--display);letter-spacing:.05em;color:#fff}
+  .logo svg{width:30px;height:30px;flex:none}
+  .logo b{font-weight:600;color:var(--accent)}
+  .hdr__nav{display:none;gap:4px}
+  .hdr__nav a{padding:10px 12px;border-radius:10px;color:rgba(244,246,248,.78);font-size:.95rem;font-weight:500;transition:color .25s}
+  .hdr__nav a:hover{color:#fff}
+  .hdr__right{display:flex;align-items:center;gap:8px}
+  .hdr__login{display:inline-flex;align-items:center;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:.9rem;font-weight:600;color:var(--ink);transition:border-color .25s,background .12s}
+  .hdr__login:hover{border-color:var(--ink)}
+  .hdr__cta{display:none;min-height:48px;border-radius:var(--r-sm);--btn-bg:transparent;--btn-line:rgba(244,246,248,.36);color:var(--ink)}
+  .hdr__cta:hover{--btn-bg:transparent;--btn-line:var(--ink);--lift:0}
+  .hdr.is-cta .hdr__cta{--btn-bg:var(--accent);--btn-line:transparent;color:var(--accent-ink)}
+  .hdr.is-cta .hdr__cta:hover{--btn-bg:var(--accent-hi)}
+  @media (hover:hover){.hdr.is-cta .hdr__cta:hover{--lift:.75}}
+  .burger{position:relative;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r-sm);background:transparent;cursor:pointer;transition:background .12s}
+  .burger i{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:var(--ink)}
+  .burger i:first-child{top:17px}
+  .burger i:last-child{top:25px}
+  /* тихие кнопки отвечают на нажатие сразу — лёгкой подсветкой */
+  .hdr__login:active,.burger:active,.bar__photo:active{background:rgba(244,246,248,.1)}
+  /* кнопка меню: две полоски складываются в крестик на том же месте */
+  .burger i{transition:transform .3s var(--ease)}
+  .hdr.is-open .burger i:first-child{transform:translateY(4px) rotate(45deg)}
+  .hdr.is-open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
+  /* меню на телефоне и планшете: один столбец, раскрывается из-под кнопки; висит над страницей, поэтому с тенью */
+  .menu{position:absolute;top:calc(100% + var(--edge));left:0;right:0;display:grid;gap:2px;padding:var(--hdr-pad);border-radius:var(--r-hdr);background:var(--surface);
+    box-shadow:0 24px 48px -20px rgba(0,0,0,.85);transform-origin:calc(100% - var(--hdr-pad) - 22px) 0;
+    opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);
+    transition:opacity .2s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+  .hdr.is-open .menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .menu a,.menu__soon{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 14px;border-radius:var(--r-sm);font-size:1rem;font-weight:500;color:var(--ink)}
+  .menu a{transition:background .12s}
+  .menu a:active{background:rgba(244,246,248,.1)}
+  .menu a:focus-visible{outline-offset:-2px}
+  @media (hover:hover){.menu a:hover{background:rgba(244,246,248,.06)}}
+  /* разделы, которых на сайте ещё нет: видны, но не нажимаются */
+  .menu__soon{color:rgba(244,246,248,.5)}
+  .menu__soon small{font-size:.8125rem}
+  @media (min-width:640px){.menu{left:auto;width:320px}}
+
+  @keyframes bar{from{transform:translateY(calc(100% + 24px))}to{transform:none}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes flash{from{opacity:.55}to{opacity:0}}
+  .bar{animation:bar .6s var(--ease) .55s backwards}
+
+  /* если человек просил меньше движения: ничего не едет и не растёт */
+  @media (prefers-reduced-motion:reduce){
+    :root:not(.force-motion) .bar{animation:none}
+    :root:not(.force-motion) .hdr,:root:not(.force-motion) .burger i{transition:none}
+    :root:not(.force-motion) .menu{transform:none;transition:opacity .15s linear,visibility 0s .15s}
+    :root:not(.force-motion) .hdr.is-open .menu{transition-delay:0s}
+    :root:not(.force-motion) .btn::before,:root:not(.force-motion) .btn__ink{transform:none}
+    :root:not(.force-motion) .btn__ink i{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0;transform:none;animation:flash .35s forwards}
+  }
+  .nb{white-space:nowrap}
+
+  /* нижняя полоса на телефоне: два входа всегда под пальцем. Тоже отдельная плашка: кнопка 16 + отступ 8 = 24 */
+  .bar{position:fixed;z-index:40;left:var(--edge);right:var(--edge);bottom:calc(var(--edge) + env(safe-area-inset-bottom,0px));display:flex;gap:8px;padding:8px;border-radius:var(--r-bar);background:var(--surface);box-shadow:0 18px 40px -16px rgba(0,0,0,.85)}
+  .bar a{min-height:48px;font-size:.95rem}
+  .bar__photo{display:inline-flex;align-items:center;gap:8px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-ctl);font-weight:500;color:var(--ink);white-space:nowrap;transition:background .12s}
+  .bar__photo svg{width:20px;height:20px}
+  .bar .btn{flex:1;padding:0 12px}
+  @media (max-width:767px){
+    body{padding-bottom:calc(64px + var(--edge)*2 + env(safe-area-inset-bottom,0px))}
+  }
+
+  @media (min-width:768px){
+    :root{--edge:12px;--pad:28px;--hdr-h:64px;--hdr-pad:8px;--r-sm:16px;--r-hdr:24px}
+    .bar{display:none}
+    .hdr{padding-left:20px}
+    .hdr__cta{display:inline-flex}
+    .hdr__login{height:48px;border:0;padding:0 14px;font-size:.95rem;font-weight:500}
+    .hdr__login:hover{background:rgba(244,246,248,.08)}
+    .burger{width:48px;height:48px}
+    .burger i{left:15px;right:15px}
+    .burger i:first-child{top:19px}
+    .burger i:last-child{top:27px}
+  }
+  @media (min-width:901px){
+    .hdr{top:calc(var(--edge) + 8px);left:calc(var(--edge) + 8px);right:calc(var(--edge) + 8px);
+      background:rgba(16,22,29,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+    .hdr.is-scrolled{background:rgba(16,22,29,.92)}
+  }
+  @media (min-width:1120px){
+    .hdr__nav{display:flex}
+    .burger,.menu{display:none}
+  }
+
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  h2{margin:0;font:500 clamp(1.6rem,1.05rem + 2.2vw,2.9rem)/1.08 var(--display);letter-spacing:-.022em;text-wrap:balance}
+  h3{margin:0;font:500 clamp(1.25rem,1.02rem + .95vw,1.8rem)/1.14 var(--display);letter-spacing:-.018em;text-wrap:balance}
+  mark{background:none;color:inherit}
+
+  /* плашка с галочкой, короткий ответ, список «что сделать» */
+  .plate{display:inline-flex;align-items:center;gap:7px;margin:0;padding:7px 11px 7px 8px;border-radius:10px;background:var(--surface);font:500 13px/1 var(--font);color:var(--ink)}
+  .plate svg{width:14px;height:14px;flex:none}
+  .ans__main{margin:10px 0 0;font-size:1rem;line-height:1.45}
+  .ans__more{margin:6px 0 0;color:var(--muted);font-size:.875rem;line-height:1.45}
+  .todo{list-style:none;display:grid;gap:8px;margin:10px 0 0;padding:0}
+  .todo li{position:relative;padding-left:26px;font-size:1rem;line-height:1.4}
+  .todo li::before{content:"";position:absolute;left:0;top:.18em;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #66727f}
+
+  /* весь путь: семь шагов по порядку, поэтому номера здесь по делу.
+     Шаг, который человек делает сам, — кружок без заливки. Последний, решение, — голубой с галочкой */
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{position:relative;counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:16px;padding-bottom:22px}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{content:counter(s);grid-row:1/span 2;align-self:start;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--surface);
+    font:600 .9rem/1 var(--font);font-variant-numeric:tabular-nums}
+  .steps li::after{content:"";position:absolute;left:17.5px;top:42px;bottom:6px;width:1px;background:var(--line)}
+  .steps li:last-child::after{content:none}
+  .steps b{grid-column:2;font-weight:600;font-size:1.06rem;line-height:36px}
+  .steps li > span{grid-column:2;color:rgba(244,246,248,.82);font-size:1rem;line-height:1.5;text-wrap:pretty}
+  .steps .is-you::before{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .steps .is-end::before{content:"";background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%230c141c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.4l3 3 6-6.6'/%3E%3C/svg%3E") center/18px no-repeat}
+  @media (min-width:1040px){
+    .steps li{grid-template-columns:36px 10.5em minmax(0,1fr);padding-bottom:18px}
+    .steps li::before{grid-row:1}
+    .steps li::after{top:42px;bottom:6px}
+    .steps li > span{grid-column:3;padding-top:6px}
+  }
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-keyboard],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
+  /* ═════ Добавлено при переходе на многостраничный сайт: общее для всех страниц ═════ */
+
+  /* плавную прокрутку на компьютере ведёт Lenis, поэтому встроенную браузерную там выключаем: вдвоём они дёргают страницу */
+  html.lenis{scroll-behavior:auto}
+  /* меню на компьютере: раздел, в котором человек сейчас, и разделы, которых ещё нет (видны, но не нажимаются) */
+  .hdr__nav a[aria-current]{color:#fff}
+  .hdr__nav span{display:inline-flex;align-items:baseline;gap:6px;padding:10px 12px;color:rgba(244,246,248,.55);font-size:.95rem;font-weight:500;white-space:nowrap}
+  .hdr__nav small{font-size:.8125rem;font-weight:400}
+  .menu a[aria-current]{background:rgba(244,246,248,.06)}
+
+  /* телефоны уже 375 (а это почти все Android на 360): в нижней полосе остаётся «Фото», иначе главная кнопка вылезает за край */
+  @media (max-width:374px){.bar__w{display:none}}
+  /* подвал: кто мы и чего не делаем, ссылки на готовые страницы */
+  .ftr{padding:40px var(--pad) 32px;border-top:1px solid var(--line)}
+  .ftr__in{display:grid;gap:28px;max-width:1160px;margin:0 auto}
+  .ftr__about p{margin:8px 0 0;max-width:44ch;color:rgba(244,246,248,.74);font-size:.95rem;line-height:1.5}
+  .ftr__about .logo + p{margin-top:12px;color:var(--ink)}
+  .ftr__nav{display:grid;justify-items:start}
+  .ftr__nav a{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;color:rgba(244,246,248,.86);transition:color .25s}
+  .ftr__nav a:hover{color:#fff}
+  .ftr__nav a:active{opacity:.7}
+  .ftr__note{margin:0;color:var(--muted);font-size:.875rem;line-height:1.5}
+  @media (min-width:760px){
+    .ftr__in{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px 64px}
+    .ftr__note{grid-column:1/-1}
+  }
+  @media (min-width:901px){
+    .ftr{padding:56px clamp(28px,3.6vw,64px) 40px}
+  }
+
+/* Страница услуг */
+
+/* Герой */
+.u-hero{padding:calc(var(--hdr-h) + 48px) var(--pad) 48px;text-align:center}
+.u-hero__in{max-width:720px;margin:0 auto}
+.u-hero__label{margin:0 0 12px;font:500 .875rem/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.u-hero h1{margin:0;font:500 clamp(1.8rem,1.2rem + 2.5vw,3.2rem)/1.08 var(--display);letter-spacing:-.022em;text-wrap:balance}
+.u-hero__sub{margin:16px 0 0;color:rgba(244,246,248,.78);font-size:1.06rem;line-height:1.5;text-wrap:pretty}
+
+/* Карточки типов дел */
+.u-cases{padding:48px var(--pad)}
+.u-cases__in{max-width:1120px;margin:0 auto}
+.u-cases__sub{margin:12px 0 32px;color:var(--muted);font-size:1.06rem;line-height:1.5}
+.cards{display:grid;gap:12px}
+.card{padding:24px;border-radius:var(--r-card);background:var(--surface)}
+.card__icon{width:40px;height:40px;color:var(--accent);margin-bottom:12px}
+.card__icon svg{width:100%;height:100%}
+.card h3{margin:0 0 8px}
+.card > p{margin:0 0 14px;color:rgba(244,246,248,.78);font-size:.95rem;line-height:1.45}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.card li{position:relative;padding-left:22px;font-size:.9rem;line-height:1.4;color:rgba(244,246,248,.78)}
+.card li::before{content:"";position:absolute;left:0;top:.35em;width:14px;height:14px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%230c141c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M4.5 8.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center/11px no-repeat}
+@media (min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1040px){.cards{grid-template-columns:repeat(3,1fr)}}
+
+/* Этапы */
+.u-stages{padding:48px var(--pad)}
+.u-stages__in{max-width:900px;margin:0 auto}
+.stage{margin-top:32px;padding:24px;border-radius:var(--r-card);background:var(--surface)}
+.stage:first-of-type{margin-top:24px}
+.stage__head{display:flex;align-items:center;gap:14px}
+.stage__num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(68,180,255,.15);color:var(--accent);font:600 .9rem/1 var(--font);flex:none}
+.stage__num.is-you{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.stage__num.is-end{background:var(--accent);color:var(--accent-ink);font-size:0}
+.stage__num.is-end::after{content:"";display:block;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%230c141c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.4l3 3 6-6.6'/%3E%3C/svg%3E") center/contain no-repeat}
+.stage__why{margin:12px 0 0;color:rgba(244,246,248,.78);font-size:.95rem;line-height:1.5}
+.stage__grid{display:grid;gap:2px;margin-top:16px}
+.svc{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.04)}
+.svc b{font-weight:600;font-size:.95rem}
+.svc span{color:var(--muted);font-size:.875rem;line-height:1.4}
+@media (min-width:640px){
+  .stage__grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .svc{padding:12px 16px}
+}
+@media (min-width:1040px){.stage__grid{grid-template-columns:repeat(3,1fr)}}
+
+/* Тарифы */
+.u-tariff{padding:48px var(--pad)}
+.u-tariff__in{max-width:900px;margin:0 auto}
+.u-tariff__sub{margin:12px 0 32px;color:var(--muted);font-size:1.06rem;line-height:1.5}
+.tariffs{display:grid;gap:12px}
+.tariff{padding:28px 24px;border-radius:var(--r-card);background:var(--surface);display:flex;flex-direction:column}
+.tariff--main{border:1px solid var(--accent);background:rgba(68,180,255,.06)}
+.tariff h3{margin:0 0 6px}
+.tariff__for{margin:0 0 20px;color:var(--muted);font-size:.9rem;line-height:1.4}
+.tariff ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px;flex:1}
+.tariff li{position:relative;padding-left:26px;font-size:.95rem;line-height:1.4}
+.tariff .is-yes::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%230c141c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M4.5 8.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.tariff .is-no{color:var(--muted)}
+.tariff .is-no::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.08)}
+.tariff .btn{align-self:stretch;text-align:center}
+.btn--outline{--btn-bg:transparent;--btn-line:var(--line);color:var(--ink)}
+.btn--outline:hover{--btn-bg:transparent;--btn-line:var(--ink);--lift:0}
+@media (min-width:640px){.tariffs{grid-template-columns:repeat(2,1fr)}}
+
+/* Чего не делаем */
+.u-honest{padding:48px var(--pad)}
+.u-honest__in{max-width:900px;margin:0 auto}
+.u-honest__sub{margin:12px 0 24px;color:var(--muted);font-size:1.06rem;line-height:1.5}
+.honest-grid{display:grid;gap:2px}
+.honest{padding:14px 16px;border-radius:12px;background:var(--surface)}
+.honest b{display:block;font-weight:600;font-size:.95rem}
+.honest span{color:var(--muted);font-size:.875rem}
+@media (min-width:640px){.honest-grid{grid-template-columns:repeat(2,1fr);gap:8px}}
+@media (min-width:1040px){.honest-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* CTA */
+.u-cta{padding:48px var(--pad) 64px;text-align:center}
+.u-cta__in{max-width:600px;margin:0 auto}
+.u-cta__in p{margin:16px 0 0;color:rgba(244,246,248,.78);font-size:1.06rem;line-height:1.5}
+.u-cta__in .btn{margin-top:24px}
+.u-cta__note{margin-top:16px!important;color:var(--muted)!important;font-size:.875rem!important}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <a class="logo" href="../../ru/" aria-label="Formi — на главную">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#44b4ff" d="M3 9.5A3.5 3.5 0 0 1 6.5 6h6.1a3.5 3.5 0 0 1 2.5 1l1.5 1.5c.3.3.7.5 1.2.5h7.7A3.5 3.5 0 0 1 29 12.5v10a3.500 3.500 0 0 1-3.500 3.500h-19A3.500 3.500 0 0 1 3 22.500z"/><path class="logo__ok" pathLength="1" stroke-dasharray="1 1.1" fill="none" stroke="#0c141c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" d="M11.200 17.300l3.300 3.300 6.300-7"/></svg>
+    <span>FOR<b>MI</b></span>
+  </a>
+  <nav class="hdr__nav" aria-label="Разделы">
+    <a href="#top" aria-current="page">Услуги</a>
+    <a href="../../ru/#how">Как это работает</a>
+    <a href="../../ru/pisma/">Письма из ужонда</a>
+    <a href="#tariff">Цены</a>
+    <span>Вопросы и ответы <small>скоро</small></span>
+  </nav>
+  <div class="hdr__right">
+    <a class="hdr__login" href="#">Войти</a>
+    <a class="btn hdr__cta" href="#">Разобрать ситуацию</a>
+    <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Меню">
+    <a href="#top" aria-current="page">Услуги</a>
+    <a href="../../ru/#how">Как это работает</a>
+    <a href="../../ru/pisma/">Письма из ужонда</a>
+    <a href="#tariff">Цены</a>
+    <span class="menu__soon">Вопросы и ответы <small>скоро</small></span>
+  </nav>
+</header>
+
+<main>
+  <section class="u-hero" aria-labelledby="u-h1">
+    <div class="u-hero__in">
+      <p class="u-hero__label">Услуги</p>
+      <h1 id="u-h1">Чем Formi помогает и&nbsp;сколько это стоит</h1>
+      <p class="u-hero__sub">Карта побыту, CUKR, письма из&nbsp;ужонда. Мы&nbsp;объясняем, собираем документы, проверяем и&nbsp;напоминаем о&nbsp;сроках. Подаёте и&nbsp;подписываете&nbsp;— вы.</p>
+    </div>
+  </section>
+
+  <section class="u-cases" id="cases" aria-labelledby="cases-h">
+    <div class="u-cases__in">
+      <h2 id="cases-h">Какие дела берём</h2>
+      <p class="u-cases__sub">Каждый тип&nbsp;— свои условия, свои документы и&nbsp;свои подводные камни. Мы&nbsp;знаем их&nbsp;все.</p>
+      <div class="cards">
+
+        <div class="card">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="m9 15 2 2 4-4"/></svg></div>
+          <h3>CUKR</h3>
+          <p>Карта для украинцев со&nbsp;статусом UKR. Работа и&nbsp;доход не&nbsp;нужны. Две отдельные оплаты: 340&nbsp;zł&nbsp;+&nbsp;100&nbsp;zł.</p>
+          <ul>
+            <li>Проверим статус UKR и&nbsp;даты</li>
+            <li>Предупредим о&nbsp;прекращении текущего дела</li>
+            <li>Новый аккаунт MOS, автозаполнение формы</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+          <h3>Работа</h3>
+          <p>Zezwolenie jednolite&nbsp;— побыт и&nbsp;работа в&nbsp;одном разрешении. Пошлина 440&nbsp;zł&nbsp;+&nbsp;100&nbsp;zł.</p>
+          <ul>
+            <li>Проверим зарплату и&nbsp;работодателя</li>
+            <li>Памятка работодателю по&nbsp;załącznik&nbsp;nr&nbsp;1</li>
+            <li>Контроль ссылки (живёт 30&nbsp;дней)</li>
+            <li>После решения: таблица «что изменилось&nbsp;→&nbsp;что делать»</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <h3>Семья</h3>
+          <p>Супруг гражданина Польши или воссоединение с&nbsp;резидентом. Пошлина 340&nbsp;zł&nbsp;+&nbsp;100&nbsp;zł.</p>
+          <ul>
+            <li>Проверим основание и&nbsp;документы</li>
+            <li>Свидетельство о&nbsp;браке, справки, общее хозяйство</li>
+            <li>Предупредим о&nbsp;проверке на&nbsp;фиктивность</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 12 3 12 0v-5"/></svg></div>
+          <h3>Учёба</h3>
+          <p>Студент вуза в&nbsp;Польше. Пошлина 340&nbsp;zł, карта&nbsp;— 50&nbsp;zł.</p>
+          <ul>
+            <li>Załącznik nr&nbsp;5 для вуза</li>
+            <li>Подтверждение зачисления и&nbsp;страховки</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
+          <h3>Сталый побыт</h3>
+          <p>Бессрочное разрешение. Пошлина 640&nbsp;zł&nbsp;+&nbsp;100&nbsp;zł.</p>
+          <ul>
+            <li>Определим основание по&nbsp;вашей ситуации</li>
+            <li>Расчёт непрерывного проживания</li>
+            <li>Проверим налоговые долги</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m2 12 5.1 2.5L12 12l4.9 2.5L22 12"/><path d="m2 12 5.1-2.5L12 12l4.9-2.5L22 12"/></svg></div>
+          <h3>Резидент ЕС</h3>
+          <p>5&nbsp;лет проживания, польский&nbsp;B1, доход, жильё. Пошлина 640&nbsp;zł&nbsp;+&nbsp;100&nbsp;zł.</p>
+          <ul>
+            <li>Счёт стажа (учёба — наполовину, UKR — не&nbsp;идёт)</li>
+            <li>Проверим сертификат B1, доход, жильё</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="u-stages" id="stages" aria-labelledby="stages-h">
+    <div class="u-stages__in">
+      <h2 id="stages-h">Что делаем на&nbsp;каждом этапе</h2>
+
+      <div class="stage">
+        <div class="stage__head">
+          <span class="stage__num">1</span>
+          <h3>До подачи</h3>
+        </div>
+        <p class="stage__why">Самый важный этап. Ошибку после отправки не&nbsp;исправить, а&nbsp;пошлину не&nbsp;вернут. В&nbsp;2025&nbsp;году 50&nbsp;250 человек получили «оставлено без рассмотрения»&nbsp;— выброшенные документы и&nbsp;деньги.</p>
+        <div class="stage__grid">
+          <div class="svc"><b>Разбор ситуации</b><span>Какой тип побыта подходит и&nbsp;почему</span></div>
+          <div class="svc"><b>Проверка права</b><span>Условия закона vs.&nbsp;ваши документы</span></div>
+          <div class="svc"><b>Личный список документов</b><span>Именно для вашего дела и&nbsp;воеводства</span></div>
+          <div class="svc"><b>Помощь с&nbsp;PESEL и&nbsp;Profil&nbsp;Zaufany</b><span>Пошаговая инструкция, если нет</span></div>
+          <div class="svc"><b>Подготовка фото и&nbsp;файлов</b><span>Размер, формат, имена — всё по&nbsp;требованиям</span></div>
+          <div class="svc"><b>Ответы на&nbsp;поля формы MOS</b><span>Каждое поле по-польски, перевод рядом</span></div>
+          <div class="svc"><b>Автозаполнение MOS</b><span>Расширение для браузера: нажали — поля заполнены</span></div>
+          <div class="svc"><b>Расчёт пошлин</b><span>Сколько, на&nbsp;какие счета, реквизиты</span></div>
+          <div class="svc"><b>Финальная проверка</b><span>Чек-лист из&nbsp;официальных ошибок MOS</span></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage__head">
+          <span class="stage__num is-you">2</span>
+          <h3>Подача — делаете вы</h3>
+        </div>
+        <p class="stage__why">Закон требует подписи самого заявителя. Представитель подать не&nbsp;может. Мы&nbsp;подготовили всё — вы&nbsp;входите в&nbsp;свой аккаунт, нажимаете кнопку расширения, проверяете и&nbsp;подписываете.</p>
+      </div>
+
+      <div class="stage">
+        <div class="stage__head">
+          <span class="stage__num">3</span>
+          <h3>Во время рассмотрения</h3>
+        </div>
+        <div class="stage__grid">
+          <div class="svc"><b>Перевод письма из&nbsp;ужонда</b><span>Что от&nbsp;вас хотят, до&nbsp;какого числа</span></div>
+          <div class="svc"><b>Расчёт сроков</b><span>Последний день ответа по&nbsp;правилам KPA</span></div>
+          <div class="svc"><b>Напоминания</b><span>Заранее, по&nbsp;15&nbsp;типам сроков</span></div>
+          <div class="svc"><b>Проект ответа ужонду</b><span>Письмо по-польски, список приложений, памятка</span></div>
+          <div class="svc"><b>Экран «Где я&nbsp;сейчас»</b><span>Статус дела и&nbsp;что будет дальше</span></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage__head">
+          <span class="stage__num is-end">4</span>
+          <h3>После решения</h3>
+        </div>
+        <div class="stage__grid">
+          <div class="svc"><b>Объяснение решения</b><span>Что означает, сроки обжалования</span></div>
+          <div class="svc"><b>Напоминание о&nbsp;карте</b><span>Забрать, вовремя заменить, подать на&nbsp;следующую</span></div>
+          <div class="svc"><b>Направление к&nbsp;юристу</b><span>Когда дело за&nbsp;наши границы — говорим прямо</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="u-tariff" id="tariff" aria-labelledby="tariff-h">
+    <div class="u-tariff__in">
+      <h2 id="tariff-h">Два тарифа</h2>
+      <p class="u-tariff__sub">Оба дают доступ к&nbsp;личному кабинету, расширению для MOS и&nbsp;напоминаниям. Разница — есть ли&nbsp;человек-проверяющий.</p>
+
+      <div class="tariffs">
+        <div class="tariff">
+          <h3>Сам</h3>
+          <p class="tariff__for">Для тех, кто хочет всё проверить самостоятельно</p>
+          <ul>
+            <li class="is-yes">Личный кабинет</li>
+            <li class="is-yes">Расширение для MOS</li>
+            <li class="is-yes">Автоматические проверки</li>
+            <li class="is-yes">Расчёт сроков и&nbsp;напоминания</li>
+            <li class="is-yes">Переводы писем</li>
+            <li class="is-yes">Инструкции и&nbsp;памятки</li>
+            <li class="is-no">Человек-проверяющий не&nbsp;смотрит пакет</li>
+            <li class="is-no">Не&nbsp;пишет ответы ужонду</li>
+          </ul>
+          <a class="btn btn--outline" href="#"><span class="btn__ink"></span>Начать</a>
+        </div>
+
+        <div class="tariff tariff--main">
+          <h3>С сопровождением</h3>
+          <p class="tariff__for">Человек проверяет каждый шаг и&nbsp;ведёт дело до&nbsp;решения</p>
+          <ul>
+            <li class="is-yes">Всё из&nbsp;тарифа «Сам»</li>
+            <li class="is-yes">Проверяющий смотрит весь пакет до&nbsp;подачи</li>
+            <li class="is-yes">Готовит проекты ответов ужонду</li>
+            <li class="is-yes">Ведёт дело до&nbsp;решения</li>
+          </ul>
+          <a class="btn" href="#"><span class="btn__ink"></span>Разобрать ситуацию</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="u-honest" id="honest" aria-labelledby="honest-h">
+    <div class="u-honest__in">
+      <h2 id="honest-h">Чего мы&nbsp;не&nbsp;делаем</h2>
+      <p class="u-honest__sub">Это границы. Мы&nbsp;их&nbsp;ставим сами — из&nbsp;закона и&nbsp;из&nbsp;честности.</p>
+      <div class="honest-grid">
+        <div class="honest"><b>Не подаём и&nbsp;не&nbsp;подписываем</b><span>Закон требует подписи заявителя</span></div>
+        <div class="honest"><b>Не просим логин и&nbsp;пароль</b><span>Правила MOS это запрещают</span></div>
+        <div class="honest"><b>Не обещаем результат</b><span>Решает ужонд, а&nbsp;не&nbsp;мы</span></div>
+        <div class="honest"><b>Не ведём дела в&nbsp;суде</b><span>Это может только юрист</span></div>
+        <div class="honest"><b>Не выглядим как ужонд</b><span>Мы частный сервис</span></div>
+        <div class="honest"><b>Не вписываем факты за&nbsp;вас</b><span>В документ идут только ваши данные</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="u-cta" aria-labelledby="cta-h">
+    <div class="u-cta__in">
+      <h2 id="cta-h">Начать можно прямо сейчас</h2>
+      <p>Первый разбор&nbsp;— бесплатно. Расскажем, какой тип побыта подходит и&nbsp;что для этого нужно.</p>
+      <a class="btn" href="#"><span class="btn__ink"></span>Разобрать ситуацию</a>
+      <p class="u-cta__note">Цена известна заранее. Мы&nbsp;частный сервис, не&nbsp;ужонд и&nbsp;не&nbsp;юридическая фирма.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="ftr__in">
+    <div class="ftr__about">
+      <a class="logo" href="../../ru/" aria-label="Formi — на главную">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#44b4ff" d="M3 9.5A3.5 3.5 0 0 1 6.5 6h6.1a3.5 3.5 0 0 1 2.5 1l1.5 1.5c.3.3.7.5 1.2.5h7.7A3.5 3.5 0 0 1 29 12.5v10a3.500 3.500 0 0 1-3.500 3.500h-19A3.500 3.500 0 0 1 3 22.500z"/><path fill="none" stroke="#0c141c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" d="M11.200 17.300l3.300 3.300 6.300-7"/></svg>
+        <span>FOR<b>MI</b></span>
+      </a>
+      <p>Частный сервис. Не&nbsp;ужонд и&nbsp;не&nbsp;юридическая фирма.</p>
+      <p>За&nbsp;вас мы&nbsp;не&nbsp;подаём и&nbsp;не&nbsp;подписываем: бумаги в&nbsp;ужонд относите или отправляете вы.</p>
+    </div>
+    <nav class="ftr__nav" aria-label="Страницы сайта">
+      <a href="../../ru/">Главная</a>
+      <a href="#top">Услуги и&nbsp;цены</a>
+      <a href="../../ru/#how">Как это работает</a>
+      <a href="../../ru/pisma/">Письма из&nbsp;ужонда</a>
+      <a href="../../ru/pisma/wezwanie/">Письмо-вызов (везвание)</a>
+    </nav>
+    <p class="ftr__note">Тексты сайта&nbsp;— общее объяснение, а&nbsp;не&nbsp;юридическая консультация. Formi, 2026</p>
+  </div>
+</footer>
+<div class="bar" id="bar">
+  <a class="bar__photo" href="#" aria-label="Фото письма"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208 52h-25.580L170 33.340A12 12 0 0 0 160 28H96a12 12 0 0 0-10 5.340L73.570 52H48a28 28 0 0 0-28 28v112a28 28 0 0 0 28 28h160a28 28 0 0 0 28-28V80a28 28 0 0 0-28-28m4 140a4 4 0 0 1-4 4H48a4 4 0 0 1-4-4V80a4 4 0 0 1 4-4h32a12 12 0 0 0 10-5.340L102.420 52h51.150L166 70.660A12 12 0 0 0 176 76h32a4 4 0 0 1 4 4ZM128 84a48 48 0 1 0 48 48a48.050 48.050 0 0 0-48-48m0 72a24 24 0 1 1 24-24a24 24 0 0 1-24 24"/></svg><span>Фото<span class="bar__w">&nbsp;письма</span></span></a>
+  <a class="btn" href="#">Разобрать ситуацию</a>
+</div>
+
+<script>
+  (function () {
+    var h = document.getElementById('hdr');
+    var last = window.scrollY;
+    // меню на телефоне: открывает и закрывает одна и та же кнопка
+    var burger = h.querySelector('.burger'), openY = 0;
+    function setMenu(open, refocus) {
+      if (h.classList.contains('is-open') === open) return;
+      h.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      if (open) { openY = window.scrollY; h.classList.remove('is-hidden'); }
+      else if (refocus) burger.focus();
+    }
+    burger.addEventListener('click', function () { setMenu(!h.classList.contains('is-open')); });
+    // закрывается: после перехода по ссылке, по Esc, по нажатию мимо шапки, при прокрутке и на широком экране
+    h.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false, true); });
+    document.addEventListener('pointerdown', function (e) { if (!h.contains(e.target)) setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1120) setMenu(false); });
+    // шапка: тень после прокрутки; вниз — уезжает, вверх — возвращается
+    function f() {
+      var y = window.scrollY;
+      h.classList.toggle('is-scrolled', y > 8);
+      // пока меню открыто, шапка не прячется; прокрутили дальше — меню закрывается само
+      if (h.classList.contains('is-open')) {
+        if (Math.abs(y - openY) <= 24) { last = y; return; }
+        setMenu(false);
+      }
+      if (Math.abs(y - last) > 6) {
+        h.classList.toggle('is-hidden', y > last && y > 160);
+        last = y;
+      }
+    }
+    f(); window.addEventListener('scroll', f, { passive: true });
+    // клавиатура: шапка не должна прятать элемент, на который пришёл фокус
+    h.addEventListener('focusin', function () { h.classList.remove('is-hidden'); });
+    // кнопка в шапке становится главной, только когда главная кнопка первого экрана уехала
+    var cta = document.getElementById('cta');
+    if ('IntersectionObserver' in window && cta) {
+      new IntersectionObserver(function (e) {
+        // на телефоне главная кнопка живёт в нижней полосе, а эта скрыта — тогда шапку не трогаем
+        if (!cta.offsetParent) return;
+        h.classList.toggle('is-cta', !e[0].isIntersecting);
+      }).observe(cta);
+    }
+    // волна из точки нажатия на главной кнопке: знак «нажатие принято»
+    function wave(b, x, y) {
+      var r = b.getBoundingClientRect();
+      if (x == null) { x = r.width / 2; y = r.height / 2; }
+      var ink = b.querySelector('.btn__ink');
+      if (!ink) {
+        ink = document.createElement('span');
+        ink.className = 'btn__ink';
+        ink.setAttribute('aria-hidden', 'true');
+        b.appendChild(ink);
+      }
+      var d = 2 * Math.max(Math.hypot(x, y), Math.hypot(r.width - x, y), Math.hypot(x, r.height - y), Math.hypot(r.width - x, r.height - y));
+      var w = document.createElement('i');
+      w.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + d + 'px;height:' + d + 'px';
+      ink.appendChild(w);
+      w.addEventListener('animationend', function () { w.remove(); });
+    }
+    function btnOf(e) { return e.target && e.target.closest ? e.target.closest('.btn') : null; }
+    document.addEventListener('pointerdown', function (e) {
+      var b = btnOf(e);
+      if (!b || e.button > 0) return;
+      var r = b.getBoundingClientRect();
+      wave(b, e.clientX - r.left, e.clientY - r.top);
+      // кнопка проседает сразу и держится не меньше 120 мс — чтобы короткое касание тоже было видно
+      b.classList.add('is-down'); down = b; downAt = Date.now();
+    });
+    var down = null, downAt = 0;
+    function release() {
+      if (!down) return;
+      var b = down; down = null;
+      setTimeout(function () { b.classList.remove('is-down'); }, Math.max(0, 120 - (Date.now() - downAt)));
+    }
+    document.addEventListener('pointerup', release);
+    document.addEventListener('pointercancel', release);
+    window.addEventListener('blur', release);
+    // чтобы телефон показывал состояние «нажато» у кнопок и ссылок (старым айфонам нужен слушатель касания)
+    document.addEventListener('touchstart', function () {}, { passive: true });
+    // с клавиатуры (Enter) точки нажатия нет — волна идёт из середины
+    document.addEventListener('click', function (e) {
+      var b = btnOf(e);
+      if (b && e.detail === 0) wave(b);
+    });
+  })();
+
+/* ───── только в новой сборке ───── */
+  /* Плавная прокрутка (Lenis 1.3.32, лежит у нас в vendor/) — только на компьютере с мышью.
+     На телефоне и планшете файл не загружается: там касание и так плавное.
+     Если человек просил меньше движения, прокрутка остаётся обычной (адрес с ?motion — показать всё равно). */
+  (function () {
+    var d = document.documentElement;
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine) and (min-width:901px)').matches) return;
+    var force = d.classList.contains('force-motion');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches && !force) return;
+    var s = document.createElement('script');
+    s.src = '../../vendor/lenis-1.3.32/lenis.min.js';
+    s.async = true;
+    s.onload = function () {
+      if (!window.Lenis) return;
+      // anchors: ссылки-якоря едут той же плавной прокруткой и учитывают отступ под шапку (scroll-margin-top)
+      window.formiLenis = new window.Lenis({ autoRaf: true, anchors: true, respectReducedMotion: !force });
+    };
+    document.head.appendChild(s);
+  })();
+
+  /* Внутренняя страница: выбор своего случая, раскрывающиеся вопросы, счёт дней на примере, нижняя полоса у последней плашки */
+  (function () {
+    var wide = window.matchMedia ? matchMedia('(min-width:901px)') : null;
+    var isWide = function () { return !!(wide && wide.matches); };
+    var toY = function (y) {
+      var smooth = document.documentElement.classList.contains('anim');
+      if (window.formiLenis) window.formiLenis.scrollTo(y, { immediate: !smooth });
+      else window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
+    };
+
+    // Выбор своего случая: открыт один ответ. На телефоне он раскрывается под нажатой строкой, на компьютере — справа.
+    [].forEach.call(document.querySelectorAll('.pick'), function (pick) {
+      var opts = [].slice.call(pick.querySelectorAll('.pick__opt'));
+      if (!opts.length) return;
+      var paneOf = function (o) { return document.getElementById(o.getAttribute('aria-controls')); };
+      var isOpen = function (o) { return o.getAttribute('aria-expanded') === 'true'; };
+      var set = function (o, on) { o.setAttribute('aria-expanded', on ? 'true' : 'false'); paneOf(o).classList.toggle('is-open', on); };
+      var openOnly = function (o) { opts.forEach(function (x) { set(x, x === o); }); };
+      var anyOpen = function () { return opts.some(isOpen); };
+
+      opts.forEach(function (o) {
+        o.addEventListener('click', function () {
+          if (isOpen(o)) {
+            if (!isWide()) set(o, false);          // на компьютере один ответ открыт всегда
+            return;
+          }
+          // строка, которую нажали, остаётся под пальцем, даже если выше закрылся длинный ответ
+          var before = o.getBoundingClientRect().top;
+          openOnly(o);
+          var shift = o.getBoundingClientRect().top - before;
+          if (shift && !isWide()) window.scrollBy(0, shift);
+          // на компьютере ответ стоит справа от верха списка: если его начало ушло под шапку, возвращаем его на экран
+          if (isWide()) {
+            var top = paneOf(o).getBoundingClientRect().top, min = 108;
+            if (top < min) toY(window.scrollY + top - min);
+          }
+        });
+      });
+
+      // адрес с меткой случая (…#odmowa) сразу открывает его
+      var fromHash = function () {
+        var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+        var o = el && el.classList.contains('pick__h') && pick.contains(el) ? el.querySelector('.pick__opt') : null;
+        if (o) openOnly(o);
+        return !!o;
+      };
+      var fill = function () { if (isWide() && !anyOpen()) openOnly(opts[0]); };
+      fromHash();
+      fill();
+      window.addEventListener('hashchange', fromHash);
+      if (wide) { if (wide.addEventListener) wide.addEventListener('change', fill); else wide.addListener(fill); }
+    });
+
+    // адрес с меткой закрытого вопроса (…#srok) раскрывает его
+    var openFold = function () {
+      var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === 'DETAILS') el.open = true;
+    };
+    openFold();
+    window.addEventListener('hashchange', openFold);
+
+    var io = 'IntersectionObserver' in window;
+    // счёт дней: отсчитывается один раз, когда пример показался на экране
+    [].forEach.call(document.querySelectorAll('.cal'), function (c) {
+      if (!io) { c.classList.add('is-on'); return; }
+      var o = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting) return;
+        c.classList.add('is-on'); o.disconnect();
+      }, { threshold: .6 });
+      o.observe(c);
+    });
+    // пока на экране плашка со своими кнопками, нижняя полоса уезжает: залитая кнопка на экране одна
+    var bar = document.getElementById('bar'), fin = document.querySelector('.final');
+    if (io && bar && fin) {
+      new IntersectionObserver(function (e) {
+        var off = e[0].isIntersecting;
+        bar.classList.toggle('is-off', off);
+        bar.inert = off;
+      }, { rootMargin: '0px 0px -96px 0px' }).observe(fin.querySelector('.final__go'));
+    }
+    // на этих страницах главная кнопка с 768 px живёт в шапке — она залита. У последней плашки со своей кнопкой
+    // шапочная снова становится контурной: залитая кнопка на экране одна
+    var hdr = document.querySelector('.hdr'), go = fin && fin.querySelector('.btn');
+    if (hdr && !document.getElementById('cta')) {
+      hdr.classList.add('is-cta');
+      if (io && go) new IntersectionObserver(function (e) { hdr.classList.toggle('is-cta', !e[0].isIntersecting); }).observe(go);
+    }
+  })();
+</script>
+</body>
+</html>
