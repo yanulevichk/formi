@@ -509,6 +509,15 @@ html.lenis body {
   .path{display:grid;gap:28px;margin-top:64px}
   .path__sub{margin:12px 0 0;max-width:34ch;color:rgba(244,246,248,.82);line-height:1.55;text-wrap:pretty}
 
+  /* телефон: письмо и экран стоят друг под другом, поэтому в письме остаётся только то, что проведено маркером
+     и что нужно рядом с этим; адресат, последний абзац и подпись возвращаются, когда письмо встаёт рядом с экраном */
+  @media (max-width:699px){
+    .letter .letter__to,.letter .letter__list + p,.letter .letter__sign{display:none}
+    .letter .letter__h{margin-top:18px}
+    .letter{padding-bottom:22px}
+    .steps li{padding-bottom:16px}
+    .steps li::after{top:42px;bottom:4px}
+  }
   /* большой телефон и узкий планшет: письмо и экран не растягиваются во всю ширину — лист остаётся листом */
   @media (min-width:560px){
     .demo__col{max-width:480px}
@@ -691,13 +700,13 @@ html.lenis body {
           <p class="path__sub">Письмо&nbsp;— только начало. Мы&nbsp;остаёмся рядом, пока дело не&nbsp;закончится.</p>
         </div>
         <ol class="steps">
-          <li><b>Письмо</b><span>Загружаете фото письма или отвечаете на&nbsp;несколько вопросов.</span></li>
-          <li><b>План</b><span>Объясняем <span class="nb">по-русски</span>, что от&nbsp;вас хотят и&nbsp;к&nbsp;какому числу.</span></li>
-          <li><b>Документы</b><span>Собираем с&nbsp;вами нужные бумаги по&nbsp;списку.</span></li>
-          <li><b>Проверка</b><span>Смотрим, всё&nbsp;ли на&nbsp;месте, до&nbsp;того как вы&nbsp;понесёте бумаги.</span></li>
-          <li class="is-you"><b>Подаёте сами</b><span>В&nbsp;ужонд бумаги относите или отправляете вы. За&nbsp;вас мы&nbsp;не&nbsp;подаём и&nbsp;не&nbsp;подписываем.</span></li>
-          <li><b>Сроки</b><span>Напоминаем о&nbsp;каждом сроке, пока ужонд рассматривает дело.</span></li>
-          <li class="is-end"><b>Решение</b><span>Объясняем, что в&nbsp;решении и&nbsp;что делать дальше.</span></li>
+          <li><b>Письмо</b><span>Фото письма или пара вопросов.</span></li>
+          <li><b>План</b><span>Что от&nbsp;вас хотят и&nbsp;к&nbsp;какому числу.</span></li>
+          <li><b>Документы</b><span>Собираем с&nbsp;вами бумаги по&nbsp;списку.</span></li>
+          <li><b>Проверка</b><span>Смотрим, всё&nbsp;ли на&nbsp;месте.</span></li>
+          <li class="is-you"><b>Подаёте сами</b><span>За&nbsp;вас не&nbsp;подаём и&nbsp;не&nbsp;подписываем.</span></li>
+          <li><b>Сроки</b><span>Напоминаем о&nbsp;каждом сроке.</span></li>
+          <li class="is-end"><b>Решение</b><span>Объясняем, что в&nbsp;нём и&nbsp;что дальше.</span></li>
         </ol>
       </div>
     </div>

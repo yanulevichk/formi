@@ -277,15 +277,17 @@ html.lenis body {
   }
 
   /* ═════ Внутренняя страница: письмо из ужонда или услуга ═════
-     Человек приходит сюда с одним вопросом, с телефона, в тревоге. Поэтому страница — не статья про всё сразу,
-     а выбор: сначала «что у вас», потом ответ только про это. Общее для всех случаев лежит ниже, в строках,
-     которые раскрываются по нажатию. Весь текст при этом остаётся в странице: его видят и поиск, и браузер без сценариев.
-     Правила из разборов Балашова: сначала убрать лишнее (4, 26), кнопка одна залитая (19, 34),
-     отступы вместо линий и подложек (41, 42), текст по левому краю (49), зоны нажатия от 44 px (23), цифра с подписью (45, 47). */
+     Страница говорит тем же языком, что блок «Как это работает» на главной: бумага из ужонда с местом,
+     проведённым маркером, и «то же письмо в Formi» — плашка с галочкой, короткий ответ, одна крупная цифра (срок).
+     Человек приходит с одним вопросом, поэтому сначала выбор «что у вас», потом ответ только про это;
+     общее для всех случаев лежит ниже, в закрытых строках. Весь текст остаётся в странице: его видят и поиск, и браузер без сценариев.
+     Правила из разборов Балашова: сначала убрать (4, 26); один главный показатель на карточку (26), цифра с подписью (45, 47);
+     одна карточка — одна поверхность (42); в тёмной теме светлая вещь одна — бумага (46); внешний радиус = внутренний + отступ (50);
+     зоны нажатия от 44 px (23); залитая кнопка на экране одна (19, 34); красное только по смыслу (9, 40). */
   /* когда один ответ закрывается, а другой открывается, место на экране держит наш сценарий, а не браузер */
   html{overflow-anchor:none}
   .pg{padding:calc(var(--edge)*2 + var(--hdr-h) + env(safe-area-inset-top,0px) + 12px) var(--pad) 56px;overflow-x:clip}
-  .pg__in{max-width:1160px;margin:0 auto}
+  .pg__in{max-width:1200px;margin:0 auto}
   .pg h2{font-size:clamp(1.4rem,1.08rem + 1.35vw,2rem);line-height:1.12}
   [lang="pl"]{font-style:normal}
 
@@ -297,84 +299,123 @@ html.lenis body {
   .crumbs a:hover{color:var(--ink)}
 
   /* верх: вопрос человека и ответ в двух строках */
-  .top h1{margin:0;max-width:15em;font:500 clamp(1.75rem,1.15rem + 2.5vw,3.1rem)/1.08 var(--display);letter-spacing:-.025em;text-wrap:balance}
-  .top__lead{margin:16px 0 0;max-width:46ch;color:rgba(244,246,248,.9);font-size:clamp(1.05rem,1rem + .3vw,1.2rem);line-height:1.55;text-wrap:pretty}
-  .pcta{display:none;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}
-  .pnote{margin:14px 0 0;color:rgba(244,246,248,.74);font-size:.95rem;line-height:1.5;text-wrap:balance}
-  /* на телефоне кнопки живут в нижней полосе, поэтому и приписка к ним сверху не нужна */
-  .top .pnote{display:none}
+  .top h1{margin:0;max-width:15em;font:500 clamp(1.75rem,1.2rem + 2.4vw,2.5rem)/1.08 var(--display);letter-spacing:-.025em;text-wrap:balance}
+  .top__lead{margin:14px 0 0;max-width:40ch;color:rgba(244,246,248,.9);font-size:clamp(1.05rem,1rem + .3vw,1.16rem);line-height:1.5;text-wrap:pretty}
 
-  /* ── Выбор своего случая. На телефоне — строки, ответ открывается прямо под нажатой.
-        На компьютере — строки слева, ответ справа. Без сценариев все ответы просто идут подряд. ── */
-  .pick{margin-top:36px;scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2)}
-  .pick__hint{margin:10px 0 0;max-width:54ch;color:rgba(244,246,248,.74);font-size:.95rem;line-height:1.5;text-wrap:pretty}
-  .pick__list{display:grid;gap:8px;margin-top:20px}
-  .pick__h{margin:0;font:inherit;letter-spacing:0;scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2 + 8px)}
-  .pick__opt{position:relative;display:grid;justify-items:start;align-content:center;gap:6px;width:100%;min-height:64px;margin:0;padding:12px 52px 12px 16px;border:0;border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;-webkit-tap-highlight-color:transparent;transition:background .15s}
+  /* ── Бумага из ужонда: тот же лист, что на главной. Единственная светлая вещь на экране. ── */
+  .paper{border-radius:5px;background:#efece5;color:#1d252e;font:400 14px/1.5 "Times New Roman",Times,"Liberation Serif","Noto Serif",serif}
+  .x{display:inline-block;height:.62em;border-radius:2px;background:rgba(29,37,46,.17)}
+  .mk{--mk:rgba(68,180,255,.42);margin:0 -.2em;padding:.06em .2em;border-radius:3px;white-space:nowrap;background:linear-gradient(var(--mk),var(--mk)) 0 0/100% 100% no-repeat}
+
+  /* картинка наверху (телефон и планшет): верх письма в окошке, слово из заголовка проведено маркером.
+     Текст письма — серые строки: это картинка, а не ещё один абзац для чтения */
+  .peek{margin:24px 0 0;max-width:520px}
+  .peek__win{position:relative;height:166px;border:1px solid var(--line);border-radius:26px;background:var(--graphite-2);overflow:hidden}
+  .sheet{position:absolute;left:20px;right:20px;top:22px;min-height:220px;padding:17px 18px 0;box-shadow:0 20px 36px -18px rgba(0,0,0,.95);transform:rotate(-1.4deg);transform-origin:50% 0}
+  .sheet__top{display:flex;justify-content:space-between;gap:12px;font-size:12px;line-height:1.45}
+  .sheet__top p{margin:0;white-space:nowrap}
+  .sheet__top p + p{display:none}
+  .sheet__top b{font-weight:700;letter-spacing:.02em}
+  .sheet__h{margin:20px 0 4px;text-align:center;font-weight:700;font-size:18px;line-height:1.4;letter-spacing:.14em}
+  .ln{display:block;height:6px;margin-top:11px;border-radius:2px;background:rgba(29,37,46,.13)}
+  .peek figcaption{margin-top:10px;color:var(--muted);font-size:.875rem;line-height:1.4}
+  /* раздел: два разных письма рядом */
+  .peek--2 .sheet{top:20px;padding:14px 13px 0}
+  .peek--2 .sheet__top{display:block;font-size:10.5px}
+  .peek--2 .sheet__top .x{display:block;width:72%;height:5px;margin-top:6px}
+  .peek--2 .sheet__h{margin-top:18px;font-size:16px}
+  .peek--2 .sheet--a{right:47%;left:16px;transform:rotate(-2.4deg)}
+  .peek--2 .sheet--b{left:51%;right:16px;top:26px;transform:rotate(2deg);background:#e7e3da}
+  @media (min-width:430px){.sheet__top p + p{display:block}.peek--2 .sheet__top p + p{display:none}}
+
+  /* ── Выбор своего случая. На телефоне — строки, ответ открывается прямо под нажатой и срастается с ней в одну карточку.
+        На компьютере — вопрос и строки слева, ответ справа. Без сценариев все ответы просто идут подряд. ── */
+  .pick{scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2)}
+  .pg .pick__q{margin:36px 0 0;font-size:clamp(1.15rem,1.05rem + .5vw,1.4rem);line-height:1.2;letter-spacing:-.012em}
+  .pick__hint{margin:8px 0 0;max-width:44ch;color:var(--muted);font-size:.9375rem;line-height:1.45;text-wrap:pretty}
+  .pick__h{margin:8px 0 0;font:inherit;letter-spacing:0;scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2 + 8px)}
+  .pick__hint + .pick__h{margin-top:18px}
+  .pick__opt{position:relative;display:grid;justify-items:start;align-content:center;gap:4px;width:100%;min-height:68px;margin:0;padding:13px 54px 14px 18px;border:0;border-radius:26px 26px 0 0;background:#212c38;color:var(--ink);font:inherit;text-align:left;-webkit-tap-highlight-color:transparent;transition:background .15s}
   .pick__t{font-weight:600;font-size:1.0625rem;line-height:1.3}
-  .js .pick__opt{cursor:pointer}
-  .js .pick__opt::after{content:"";position:absolute;right:21px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .3s var(--ease)}
-  .js .pick__opt[aria-expanded="true"]::after{transform:translateY(4px) rotate(-135deg)}
-  .js .pick__opt[aria-expanded="true"]{background:#212c38}
+  /* слова из письма — тем же шрифтом и цветом, что бумага */
+  .pick__pl{font:400 1rem/1.3 "Times New Roman",Times,"Liberation Serif","Noto Serif",serif;letter-spacing:.012em;color:#d9d4c8}
+  .js .pick__opt{border-radius:26px;background:var(--surface);cursor:pointer}
+  .js .pick__opt::after{content:"";position:absolute;right:23px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .3s var(--ease)}
+  .js .pick__opt[aria-expanded="true"]::after{transform:translateY(4px) rotate(-135deg);border-color:var(--ink)}
+  .js .pick__opt[aria-expanded="true"]{border-radius:26px 26px 0 0;background:#212c38}
   .js .pick__opt:active{background:#26323f}
   @media (hover:hover){.js .pick__opt:hover{background:#1e2833}.js .pick__opt[aria-expanded="true"]:hover{background:#212c38}}
-  /* польские слова — как на бумаге из ужонда, русские — как всё в Formi */
-  .pl{display:inline-block;margin:0;padding:5px 9px;border-radius:4px;background:#f3f1ec;color:#1b232c;font:600 .8125rem/1.25 var(--font)}
-  .pl + .pl{margin-left:6px}
-  .pick__pane{padding:14px 16px 26px}
+  .pick__pane{padding:22px 16px 26px;border:1px solid var(--line);border-top:0;border-radius:0 0 26px 26px;background:var(--graphite-2)}
   .js .pick__pane{display:none}
   .js .pick__pane.is-open{display:block}
-  .anim .pick__pane.is-open{animation:pane-in .32s var(--ease)}
+  .anim .pick__pane.is-open{animation:pane-in .34s var(--ease)}
   @keyframes pane-in{from{opacity:0;transform:translateY(-6px)}}
-  .pick__alt{margin:20px 0 0;max-width:54ch;color:rgba(244,246,248,.86);line-height:1.55}
-  .pg a.t{display:inline-block;padding:10px 0;margin:-10px 0;border-radius:8px;color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:rgba(244,246,248,.4);text-underline-offset:4px}
+  .pick__alt{margin:22px 0 0;max-width:46ch;color:rgba(244,246,248,.8);font-size:.9375rem;line-height:1.55;text-wrap:pretty}
+  .pg a.t{padding:14px 0;border-radius:8px;color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:rgba(244,246,248,.4);text-underline-offset:4px}
   .pg a.t:hover{text-decoration-color:currentColor}
 
-  /* внутри ответа: одна строка «что это», два главных факта, потом шаги */
-  .pane__d{margin:0;max-width:52ch;color:rgba(244,246,248,.9);line-height:1.55;text-wrap:pretty}
-  .pane__d + .pane__d{margin-top:12px}
-  .facts{display:grid;gap:16px;margin:20px 0 0}
-  .facts div{display:grid;gap:3px;align-content:start}
-  .facts dt{color:var(--muted);font-size:.875rem;line-height:1.4}
-  .facts dd{margin:0;font-weight:600;font-size:1.0625rem;line-height:1.35;text-wrap:pretty}
-  .facts small{display:block;margin-top:3px;color:rgba(244,246,248,.74);font-size:.875rem;font-weight:400;line-height:1.45}
-  /* красное — только по смыслу: там, где молчание или промедление стоит дороже всего (ролики 9, 15, 40) */
-  .hot{color:#ff9d8f}
-  .facts .hot,.pane__more.hot{color:#ff9d8f;font-weight:500}
-  .pane__h{margin:26px 0 0;font:600 1rem/1.3 var(--font);letter-spacing:0;color:var(--ink)}
-  .pane__go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:22px;padding:0 20px;border:1px solid rgba(244,246,248,.28);border-radius:var(--r-ctl);font-weight:500;color:var(--ink);transition:background .12s,border-color .25s}
+  /* ── Внутри ответа: строка из письма, три коротких ответа с галочкой, потом шаги ── */
+  .pane__in{display:grid;gap:28px}
+  .pane__a,.pane__b{min-width:0}
+  .slip{margin:0 0 24px}
+  .slip__p{margin:0 3px;padding:13px 16px 14px;font-size:15px;line-height:1.6;box-shadow:0 16px 28px -18px rgba(0,0,0,.95);transform:rotate(-.9deg)}
+  .slip__t{display:block;margin:0 0 5px;font-weight:700;font-size:.95em;letter-spacing:.14em}
+  .slip__l{display:block}
+  .slip__l + .slip__l{margin-top:3px}
+  .slip figcaption{margin-top:13px;color:var(--muted);font-size:.8125rem;line-height:1.4}
+  .ans + .ans{margin-top:22px}
+  .pane .ans__main{max-width:36ch;text-wrap:pretty}
+  .pane .ans__more{max-width:40ch;text-wrap:pretty}
+  /* главный показатель ответа — срок: цифра крупно, слова при ней мельче и тише */
+  .fig{display:flex;align-items:baseline;gap:.3em;margin:13px 0 0;font:500 2.5rem/1 var(--display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+  .fig small{font:500 1.0625rem/1 var(--font);letter-spacing:0;color:rgba(244,246,248,.72)}
+  .fig + .ans__more{margin-top:10px}
+  /* то, с чем нельзя тянуть: значок и тёплая подложка, текст остаётся белым */
+  .warn{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;margin:0;padding:14px 16px 15px 14px;border-radius:14px;background:rgba(255,157,143,.1);font-size:1rem;line-height:1.5;text-wrap:pretty}
+  .warn::before{content:"";width:20px;height:20px;margin-top:.1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='%23ff9d8f' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='M10 5.8v5'/%3E%3Cpath d='M10 14.2v.1'/%3E%3C/g%3E%3C/svg%3E") center/20px no-repeat}
+  .ans + .warn,.slip + .warn{margin-top:22px}
+  .ans + .pane__go{margin-top:24px}
+  .steps + .pane__more,.rules + .pane__more{margin-top:20px}
+  .pane__h{margin:0;font:600 1rem/1.3 var(--font);letter-spacing:0;color:var(--ink)}
+  .pane__go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:1px solid rgba(244,246,248,.28);border-radius:var(--r-ctl);font-weight:500;color:var(--ink);transition:background .12s,border-color .25s}
   .pane__go:hover{border-color:var(--ink)}
   .pane__go:active{background:rgba(244,246,248,.1)}
-  .pane__more{margin:18px 0 0;max-width:52ch;color:rgba(244,246,248,.86);line-height:1.55;text-wrap:pretty}
+  .pane__more{margin:18px 0 0;max-width:44ch;color:rgba(244,246,248,.8);font-size:.9375rem;line-height:1.55;text-wrap:pretty}
+  .warn + .pane__more{margin-top:16px}
 
   /* правила списком: главное слово — жирным, объяснение — следом */
   .rules{list-style:none;display:grid;gap:18px;margin:0;padding:0;max-width:62ch}
   .rules li{display:grid;gap:4px}
   .rules b{font-weight:600;line-height:1.4}
-  .rules span{color:rgba(244,246,248,.86);line-height:1.55;text-wrap:pretty}
-  .pane .rules{margin-top:20px}
+  .rules span{color:rgba(244,246,248,.82);line-height:1.55;text-wrap:pretty}
+  .pane__h + .rules{margin-top:16px}
+  .pane .rules{gap:16px}
+  .pane .rules b{font-size:1rem}
+  .pane .rules span{font-size:.9375rem;color:rgba(244,246,248,.78)}
 
   /* шаги на этой странице всегда в две колонки: номер и текст */
   .pg .steps{margin-top:14px;max-width:62ch}
-  .pg .steps li{grid-template-columns:36px minmax(0,1fr);padding-bottom:20px}
+  .pg .steps li{grid-template-columns:36px minmax(0,1fr);padding-bottom:18px}
   .pg .steps li::before{grid-row:1/span 2}
   .pg .steps li::after{top:40px;bottom:4px}
-  .pg .steps li > span{grid-column:2;padding-top:0}
+  .pg .steps li > span{grid-column:2;padding-top:0;font-size:.9375rem;color:rgba(244,246,248,.78)}
   .pg .steps b{line-height:1.3;padding:8px 0 4px}
 
-  /* ── Вопросы, общие для всех случаев: закрытые строки. Открыл — прочитал только своё. ── */
+  /* ── Вопросы, общие для всех случаев: закрытые строки. Открыл — прочитал только своё. Та же карточка, что у выбора. ── */
   .more{margin-top:56px}
   .more__list{display:grid;gap:8px;margin-top:20px}
-  .fold{scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2 + 8px)}
-  .fold summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 16px;border-radius:16px;background:var(--surface);font-weight:500;line-height:1.3;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;transition:background .15s}
+  .fold{border-radius:22px;background:var(--surface);overflow:hidden;scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2 + 8px)}
+  .fold summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 18px;font-weight:500;line-height:1.3;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;transition:background .15s}
   .fold summary::-webkit-details-marker{display:none}
-  .fold summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 4px 0;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .3s var(--ease)}
-  .fold[open] summary::after{transform:translateY(4px) rotate(-135deg)}
+  .fold summary:focus-visible{outline-offset:-4px;border-radius:22px}
+  .fold summary::after{content:"";flex:none;width:9px;height:9px;margin:0 5px 4px 0;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .3s var(--ease)}
+  .fold[open] summary::after{transform:translateY(4px) rotate(-135deg);border-color:var(--ink)}
+  .fold[open]{background:var(--graphite-2);box-shadow:inset 0 0 0 1px var(--line)}
   .fold[open] summary{background:#212c38}
   .fold summary:active{background:#26323f}
   @media (hover:hover){.fold summary:hover{background:#1e2833}.fold[open] summary:hover{background:#212c38}}
-  .fold__in{padding:18px 16px 26px}
-  .anim .fold[open] .fold__in{animation:pane-in .32s var(--ease)}
+  .fold__in{padding:22px 16px 28px}
+  .anim .fold[open] .fold__in{animation:pane-in .34s var(--ease)}
   .fold__in > p{margin:0;max-width:62ch;color:rgba(244,246,248,.86);line-height:1.6;text-wrap:pretty}
   .fold__in > * + p,.fold__in > p + *{margin-top:16px}
   .fold__h{margin:26px 0 0;font:600 1rem/1.3 var(--font);letter-spacing:0}
@@ -394,10 +435,6 @@ html.lenis body {
   .cal__row--we{grid-template-columns:repeat(4,minmax(0,56px))}
   .cal__d.is-x b{text-decoration:line-through;text-decoration-thickness:1.5px}
   .cal figcaption{margin-top:12px;color:rgba(244,246,248,.86);font-size:.95rem;line-height:1.5;text-wrap:pretty}
-  /* движение одно и по делу: дни отсчитываются по очереди, когда пример показался на экране */
-  .anim .cal:not(.is-on) .cal__d[style]{opacity:.25}
-  .anim .cal.is-on .cal__d[style]{animation:cal-in .4s var(--ease) calc(var(--i)*.13s + .1s) backwards}
-  @keyframes cal-in{from{opacity:.25;transform:translateY(6px)}}
 
   /* что приложить: кружки без заливки, как список дел */
   .docs{gap:16px;margin-top:0;max-width:62ch}
@@ -430,13 +467,13 @@ html.lenis body {
 
   /* плашка с действием в конце. На телефоне в ней свои кнопки, а нижняя полоса на это время уезжает:
      залитая кнопка на экране остаётся одна */
-  .final{margin-top:56px;padding:26px 20px 24px;border-radius:28px;background:var(--surface);scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2)}
+  .final{margin-top:56px;padding:28px 20px 24px;border-radius:32px;background:var(--surface);scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2)}
   .final p{margin:12px 0 0;max-width:46ch;color:rgba(244,246,248,.86);line-height:1.55;text-wrap:pretty}
   .final__go{display:grid;gap:10px;margin-top:22px}
-  .final__alt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:1px solid rgba(244,246,248,.28);border-radius:var(--r-ctl);font-weight:500;color:var(--ink);transition:background .12s,border-color .25s}
+  .final__alt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 20px;border:1px solid rgba(244,246,248,.28);border-radius:var(--r-ctl);font-weight:500;color:var(--ink);transition:background .12s,border-color .25s}
   .final__alt:hover{border-color:var(--ink)}
   .final__alt:active{background:rgba(244,246,248,.1)}
-  .final .pnote{margin-top:16px}
+  .final .pnote{margin:16px 0 0;color:rgba(244,246,248,.74);font-size:.95rem;line-height:1.5;text-wrap:balance}
   .bar{transition:transform .4s var(--ease)}
   .bar.is-off{transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom,0px)))}
 
@@ -447,15 +484,23 @@ html.lenis body {
   .next a{display:inline-block;padding:11px 0;border-radius:8px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(244,246,248,.4);text-underline-offset:4px}
   .next a:hover{text-decoration-color:currentColor}
 
+  /* ── Движение. Одно и по делу: когда ответ открылся, в строке из письма маркер проводит нужные места —
+        то же, что делает пример на главной. Дни в примере срока отсчитываются по очереди. ── */
+  .anim .pick__pane.is-open .mk{animation:mk-in .55s var(--ease) calc(var(--i,0)*.32s + .22s) backwards}
+  @keyframes mk-in{from{background-size:0 100%}}
+  .anim .cal:not(.is-on) .cal__d[style]{opacity:.25}
+  .anim .cal.is-on .cal__d[style]{animation:cal-in .4s var(--ease) calc(var(--i)*.13s + .1s) backwards}
+  @keyframes cal-in{from{opacity:.25;transform:translateY(6px)}}
   @media (prefers-reduced-motion:reduce){
     :root:not(.force-motion) .bar,:root:not(.force-motion) .fold summary::after,:root:not(.force-motion) .pick__opt::after{transition:none}
   }
 
   @media (min-width:560px){
-    .facts{grid-template-columns:1fr 1fr;gap:16px 32px}
     .costs div{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
     .costs dd{text-align:right}
-    .final{padding:32px 28px 30px}
+    .pick__pane{padding:26px 24px 30px}
+    .fold__in{padding:24px 24px 30px}
+    .final{padding:34px 30px 30px}
     .final__go{grid-template-columns:auto auto;justify-content:start;gap:12px}
   }
   @media (min-width:760px){
@@ -463,30 +508,34 @@ html.lenis body {
   }
   @media (min-width:768px){
     .pg{padding-top:calc(var(--edge)*2 + var(--hdr-h) + 28px);padding-bottom:80px}
-    .pcta{display:flex}
-    .top .pnote{display:block}
   }
-  /* компьютер: слева выбор, справа ответ. Все ответы лежат в одной клетке справа, виден один — выбранный */
+  /* компьютер: слева вопрос и строки выбора, справа — ответ на большом экране. Все ответы лежат в одной клетке, виден выбранный */
   @media (min-width:901px){
-    .pg{padding-left:clamp(28px,3.6vw,64px);padding-right:clamp(28px,3.6vw,64px);padding-top:calc(var(--edge)*2 + var(--hdr-h) + 44px)}
-    .pick{margin-top:64px}
-    .js .pick__list{grid-template-columns:minmax(0,380px) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);align-items:start;margin-top:28px}
-    .js .pick--4 .pick__list{grid-template-rows:repeat(4,auto) 1fr}
-    .js .pick--6 .pick__list{grid-template-rows:repeat(6,auto) 1fr}
-    .js .pick__h{grid-column:1}
-    .js .pick__pane{grid-column:2;padding:6px 0 0}
-    .js .pick--4 .pick__pane{grid-row:1/span 5}
-    .js .pick--6 .pick__pane{grid-row:1/span 7}
+    .pg{padding-left:clamp(28px,3.6vw,64px);padding-right:clamp(28px,3.6vw,64px);padding-top:calc(var(--edge)*2 + var(--hdr-h) + 40px)}
+    .crumbs{margin-bottom:14px}
+    .js .peek{display:none}
+    .js .pick{display:grid;grid-template-columns:minmax(0,372px) minmax(0,1fr);grid-template-rows:repeat(12,auto) 1fr;column-gap:clamp(32px,4.2vw,68px);align-items:start}
+    .js .pick > *{grid-column:1}
+    .js .pick > .pick__pane{grid-column:2;grid-row:1/-1;padding:32px 34px 36px;border:1px solid var(--line);border-radius:32px}
+    .js .top h1{font-size:clamp(1.7rem,.95rem + 1.25vw,2.1rem)}
+    .js .pick__opt,.js .pick__opt[aria-expanded="true"]{border-radius:22px}
+    .js .pick__opt{min-height:64px;padding-top:11px;padding-bottom:12px}
     .js .pick__opt::after{transform:translateX(-2px) rotate(-45deg);margin-top:-5px;opacity:0;transition:opacity .2s}
-    .js .pick__opt[aria-expanded="true"]::after{transform:translateX(-2px) rotate(-45deg);opacity:1;border-color:var(--ink)}
+    .js .pick__opt[aria-expanded="true"]::after{transform:translateX(-2px) rotate(-45deg);opacity:1}
     /* выбранная строка обведена светлым: голубой остаётся только у главной кнопки */
-    .js .pick__opt[aria-expanded="true"]{box-shadow:inset 0 0 0 1.5px rgba(244,246,248,.55)}
+    .js .pick__opt[aria-expanded="true"]{box-shadow:inset 0 0 0 1.5px rgba(244,246,248,.5)}
     .anim .pick__pane.is-open{animation-name:pane-side}
-    .pane__d{font-size:1.0625rem}
-    .more{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);align-items:start;margin-top:88px}
+    .slip__p{font-size:16px}
+    .more{display:grid;grid-template-columns:minmax(0,372px) minmax(0,1fr);column-gap:clamp(32px,4.2vw,68px);align-items:start;margin-top:88px}
     .more__list{margin-top:0}
-    .final{margin-top:88px;padding:44px 44px 40px;border-radius:32px}
+    .final{margin-top:88px;padding:44px 44px 40px;border-radius:36px}
     .tail{margin-top:40px}
+  }
+  /* широкий экран: в ответе две колонки — слева «что в письме», справа «что делать» */
+  @media (min-width:1180px){
+    .js .pick,.more{grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+    .js .pick > .pick__pane{padding:36px 40px 40px}
+    .pane__in--2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(32px,3.4vw,52px);align-items:start}
   }
   @keyframes pane-side{from{opacity:0;transform:translateX(-8px)}}
 </style>
@@ -527,87 +576,165 @@ html.lenis body {
         </ol>
       </nav>
 
-      <header class="top">
-        <h1>Пришло везвание из&nbsp;ужонда. Что&nbsp;делать?</h1>
-        <p class="top__lead">Везвание (<span class="nb">по-польски</span> <span lang="pl">wezwanie</span>)&nbsp;— это не&nbsp;отказ. Ужонд просит <span class="nb">что-то</span> сделать по&nbsp;вашему делу и&nbsp;даёт на&nbsp;это срок. Срок уже идёт.</p>
-        <div class="pcta">
-          <a class="btn" id="cta" href="#">Разобрать ситуацию</a>
-          <a class="link" href="#">Загрузить фото письма</a>
+      <div class="pick" id="vidy">
+        <header class="top">
+          <h1>Пришло везвание из&nbsp;ужонда. Что&nbsp;делать?</h1>
+          <p class="top__lead">Везвание&nbsp;— не&nbsp;отказ. Ужонд просит <span class="nb">что-то</span> сделать по&nbsp;вашему делу и&nbsp;даёт срок. Срок уже идёт.</p>
+        </header>
+
+        <!-- пример письма: не копия настоящего бланка, без герба; данные заменены полосками -->
+        <figure class="peek">
+          <div class="peek__win" role="img" aria-label="Пример: верх письма из ужонда. В заголовке стоит слово WEZWANIE, оно проведено маркером.">
+            <div class="sheet paper" lang="pl" aria-hidden="true">
+              <div class="sheet__top"><p><b>URZĄD WOJEWÓDZKI</b><br>Wydział Spraw Cudzoziemców</p><p>Warszawa, dnia <i class="x" style="width:4em"></i></p></div>
+              <p class="sheet__h"><mark class="mk">WEZWANIE</mark></p>
+              <i class="ln"></i><i class="ln" style="width:94%"></i><i class="ln" style="width:97%"></i><i class="ln" style="width:58%"></i>
+            </div>
+          </div>
+          <figcaption>Пример. Так начинается везвание (<span lang="pl">wezwanie</span>).</figcaption>
+        </figure>
+
+        <h2 class="pick__q" id="vidy-h">Что просит ваше письмо?</h2>
+        <p class="pick__hint">Мелкой строкой&nbsp;— слова из&nbsp;самого письма.</p>
+
+        <h3 class="pick__h" id="braki"><button class="pick__opt" type="button" id="o-braki" aria-expanded="false" aria-controls="p-braki"><span class="pick__t">В&nbsp;заявлении <span class="nb">чего-то</span> не&nbsp;хватает</span><span class="pick__pl" lang="pl">braki formalne</span></button></h3>
+        <div class="pick__pane pane" id="p-braki" role="region" aria-labelledby="o-braki">
+          <div class="pane__in pane__in--2">
+            <div class="pane__a">
+              <figure class="slip">
+                <p class="slip__p paper" lang="pl">…wzywam do usunięcia <mark class="mk" style="--i:0">braków formalnych</mark> wniosku <mark class="mk" style="--i:1">w&nbsp;terminie 7&nbsp;dni</mark> od dnia doręczenia wezwania…</p>
+                <figcaption>Пример строки из&nbsp;письма</figcaption>
+              </figure>
+              <div class="ans">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>Что от вас хотят</p>
+                <p class="ans__main">Донести то, чего в&nbsp;заявлении не&nbsp;хватает. Чего именно&nbsp;— перечислено в&nbsp;письме.</p>
+              </div>
+              <div class="ans">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>К какому числу</p>
+                <p class="fig"><small>от</small>7<small>дней</small></p>
+                <p class="ans__more">Точный срок написан в&nbsp;письме. Он&nbsp;идёт со&nbsp;дня, когда вы&nbsp;его получили.</p>
+              </div>
+              <div class="ans">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>Если не ответить</p>
+                <p class="ans__main">Заявление оставят без рассмотрения.</p>
+              </div>
+            </div>
+            <div class="pane__b">
+              <h4 class="pane__h">Что делать</h4>
+              <ol class="steps">
+                <li><b>Найдите в&nbsp;письме, чего не&nbsp;хватает</b><span>И&nbsp;к&nbsp;какому числу это нужно донести.</span></li>
+                <li><b>Соберите ровно то, что просят</b><span>Документы не&nbsp;на&nbsp;польском&nbsp;— с&nbsp;присяжным переводом.</span></li>
+                <li><b>Передайте так, как сказано в&nbsp;письме</b><span>Ужонды принимают <span class="nb">по-разному</span>: в&nbsp;Варшаве бумаги по&nbsp;формальным недостаткам просят приносить лично.</span></li>
+                <li><b>Сохраните подтверждение</b><span>Квитанцию с&nbsp;почты или отметку ужонда о&nbsp;приёме на&nbsp;вашей копии.</span></li>
+              </ol>
+            </div>
+          </div>
         </div>
-        <p class="pnote">Первый разбор&nbsp;— бесплатно. Цена известна заранее. Мы&nbsp;частный сервис, не&nbsp;ужонд.</p>
-      </header>
 
-      <section class="pick pick--4" id="vidy" aria-labelledby="vidy-h">
-        <h2 id="vidy-h">Что просит ваше письмо?</h2>
-        <p class="pick__hint">Выберите свой случай&nbsp;— покажем только то, что к&nbsp;нему относится. Слова на&nbsp;светлой плашке ищите в&nbsp;тексте письма.</p>
-        <div class="pick__list">
-
-          <h3 class="pick__h" id="braki"><button class="pick__opt" type="button" id="o-braki" aria-expanded="false" aria-controls="p-braki"><span class="pl" lang="pl">braki formalne</span><span class="pick__t">В&nbsp;заявлении <span class="nb">чего-то</span> не&nbsp;хватает</span></button></h3>
-          <div class="pick__pane pane" id="p-braki" role="region" aria-labelledby="o-braki">
-            <p class="pane__d">Это формальные недостатки: в&nbsp;заявлении нет <span class="nb">чего-то</span> обязательного. Чего именно&nbsp;— перечислено в&nbsp;письме.</p>
-            <dl class="facts">
-              <div><dt>Срок по&nbsp;закону</dt><dd>не&nbsp;меньше 7&nbsp;дней <small>Ваш срок написан в&nbsp;письме и&nbsp;идёт со&nbsp;дня, когда вы&nbsp;его получили.</small></dd></div>
-              <div><dt>Если не&nbsp;ответить</dt><dd>заявление оставят без рассмотрения</dd></div>
-            </dl>
-            <h4 class="pane__h">Что делать</h4>
-            <ol class="steps">
-              <li><b>Найдите в&nbsp;письме, чего не&nbsp;хватает</b><span>И&nbsp;к&nbsp;какому числу это нужно донести.</span></li>
-              <li><b>Соберите ровно то, что просят</b><span>Документы не&nbsp;на&nbsp;польском&nbsp;— с&nbsp;присяжным переводом.</span></li>
-              <li><b>Передайте так, как сказано в&nbsp;письме</b><span>Ужонды принимают <span class="nb">по-разному</span>: в&nbsp;Варшаве бумаги по&nbsp;формальным недостаткам просят приносить лично.</span></li>
-              <li><b>Сохраните подтверждение</b><span>Квитанцию с&nbsp;почты или отметку ужонда о&nbsp;приёме на&nbsp;вашей копии.</span></li>
-            </ol>
+        <h3 class="pick__h" id="oplata"><button class="pick__opt" type="button" id="o-oplata" aria-expanded="false" aria-controls="p-oplata"><span class="pick__t">Не&nbsp;оплачен сбор</span><span class="pick__pl" lang="pl">opłata</span></button></h3>
+        <div class="pick__pane pane" id="p-oplata" role="region" aria-labelledby="o-oplata">
+          <div class="pane__in pane__in--2">
+            <div class="pane__a">
+              <figure class="slip">
+                <p class="slip__p paper" lang="pl">…wzywam do uiszczenia <mark class="mk" style="--i:0">opłaty</mark> <mark class="mk" style="--i:1">w&nbsp;terminie 7&nbsp;dni</mark> od dnia doręczenia wezwania…</p>
+                <figcaption>Пример строки из&nbsp;письма</figcaption>
+              </figure>
+              <div class="ans">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>Что от вас хотят</p>
+                <p class="ans__main">Оплатить сбор: заявление подано, а&nbsp;сбор за&nbsp;него не&nbsp;оплачен.</p>
+              </div>
+              <div class="ans">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>К какому числу</p>
+                <p class="fig">7–14<small>дней</small></p>
+                <p class="ans__more">Точный срок написан в&nbsp;письме. Он&nbsp;идёт со&nbsp;дня, когда вы&nbsp;его получили.</p>
+              </div>
+              <div class="ans">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>Если не оплатить</p>
+                <p class="ans__main">Заявление вернут.</p>
+                <p class="ans__more">Это можно обжаловать.</p>
+              </div>
+            </div>
+            <div class="pane__b">
+              <h4 class="pane__h">Что делать</h4>
+              <ol class="steps">
+                <li><b>Найдите в&nbsp;письме сумму и&nbsp;куда платить</b></li>
+                <li><b>Оплатите и&nbsp;сохраните подтверждение</b></li>
+                <li><b>Передайте подтверждение в&nbsp;ужонд</b><span>Так, как сказано в&nbsp;письме, и&nbsp;до&nbsp;конца срока.</span></li>
+              </ol>
+            </div>
           </div>
-
-          <h3 class="pick__h" id="oplata"><button class="pick__opt" type="button" id="o-oplata" aria-expanded="false" aria-controls="p-oplata"><span class="pl" lang="pl">opłata</span><span class="pick__t">Не&nbsp;оплачен сбор</span></button></h3>
-          <div class="pick__pane pane" id="p-oplata" role="region" aria-labelledby="o-oplata">
-            <p class="pane__d">Заявление подано, а&nbsp;сбор за&nbsp;него не&nbsp;оплачен.</p>
-            <dl class="facts">
-              <div><dt>Срок по&nbsp;закону</dt><dd>от&nbsp;7 до&nbsp;14&nbsp;дней <small>Ваш срок написан в&nbsp;письме и&nbsp;идёт со&nbsp;дня, когда вы&nbsp;его получили.</small></dd></div>
-              <div><dt>Если не&nbsp;оплатить</dt><dd>заявление вернут <small>Это можно обжаловать.</small></dd></div>
-            </dl>
-            <h4 class="pane__h">Что делать</h4>
-            <ol class="steps">
-              <li><b>Найдите в&nbsp;письме сумму и&nbsp;куда платить</b></li>
-              <li><b>Оплатите и&nbsp;сохраните подтверждение</b></li>
-              <li><b>Передайте подтверждение в&nbsp;ужонд</b><span>Так, как сказано в&nbsp;письме, и&nbsp;до&nbsp;конца срока.</span></li>
-            </ol>
-          </div>
-
-          <h3 class="pick__h" id="yavka"><button class="pick__opt" type="button" id="o-yavka" aria-expanded="false" aria-controls="p-yavka"><span class="pl" lang="pl">osobiste stawiennictwo</span><span class="pick__t">Нужно прийти лично</span></button></h3>
-          <div class="pick__pane pane" id="p-yavka" role="region" aria-labelledby="o-yavka">
-            <p class="pane__d">Показать паспорт, сдать отпечатки пальцев и&nbsp;образец подписи.</p>
-            <dl class="facts">
-              <div><dt>Срок по&nbsp;закону</dt><dd>не&nbsp;меньше 7&nbsp;дней <small>Когда прийти&nbsp;— написано в&nbsp;письме. Срок идёт со&nbsp;дня, когда вы&nbsp;его получили.</small></dd></div>
-              <div><dt>Если не&nbsp;прийти</dt><dd>дело прекратят <small>В&nbsp;законе есть исключения.</small></dd></div>
-            </dl>
-            <p class="pane__more hot">Самое строгое письмо: вместо вас прийти никто не&nbsp;может.</p>
-            <h4 class="pane__h">Что делать</h4>
-            <ol class="steps">
-              <li><b>Найдите в&nbsp;письме, когда и&nbsp;куда прийти</b></li>
-              <li><b>Возьмите паспорт</b><span>И&nbsp;то, что ещё перечислено в&nbsp;письме.</span></li>
-              <li><b>Придите сами</b><span>Доверенность здесь не&nbsp;поможет.</span></li>
-            </ol>
-          </div>
-
-          <h3 class="pick__h" id="dokumenty"><button class="pick__opt" type="button" id="o-dokumenty" aria-expanded="false" aria-controls="p-dokumenty"><span class="pl" lang="pl">dokumenty</span><span class="pick__t">Нужны документы к&nbsp;делу</span></button></h3>
-          <div class="pick__pane pane" id="p-dokumenty" role="region" aria-labelledby="o-dokumenty">
-            <p class="pane__d">Бумаги, которые подтверждают то, что вы&nbsp;написали в&nbsp;заявлении.</p>
-            <dl class="facts">
-              <div><dt>Срок по&nbsp;закону</dt><dd>не&nbsp;меньше 14&nbsp;дней <small>Ваш срок написан в&nbsp;письме и&nbsp;идёт со&nbsp;дня, когда вы&nbsp;его получили.</small></dd></div>
-              <div><dt>Если не&nbsp;донести</dt><dd>решение примут по&nbsp;тем бумагам, что уже есть в&nbsp;деле</dd></div>
-            </dl>
-            <h4 class="pane__h">Что делать</h4>
-            <ol class="steps">
-              <li><b>Найдите в&nbsp;письме список документов</b><span>Оригиналы или копии&nbsp;— как там написано.</span></li>
-              <li><b>Документы не&nbsp;на&nbsp;польском отдайте присяжному переводчику</b></li>
-              <li><b>Напишите короткое письмо на&nbsp;польском</b><span>Номер дела, что прилагаете, дата и&nbsp;ваша подпись.</span></li>
-              <li><b>Передайте так, как сказано в&nbsp;письме</b><span>И&nbsp;сохраните подтверждение: квитанцию с&nbsp;почты или отметку ужонда на&nbsp;вашей копии.</span></li>
-            </ol>
-          </div>
-
         </div>
+
+        <h3 class="pick__h" id="yavka"><button class="pick__opt" type="button" id="o-yavka" aria-expanded="false" aria-controls="p-yavka"><span class="pick__t">Нужно прийти лично</span><span class="pick__pl" lang="pl">osobiste stawiennictwo</span></button></h3>
+        <div class="pick__pane pane" id="p-yavka" role="region" aria-labelledby="o-yavka">
+          <div class="pane__in pane__in--2">
+            <div class="pane__a">
+              <figure class="slip">
+                <p class="slip__p paper" lang="pl">…wzywam do <mark class="mk" style="--i:0">osobistego stawiennictwa</mark> <mark class="mk" style="--i:1">w&nbsp;terminie 7&nbsp;dni</mark> od dnia doręczenia wezwania…</p>
+                <figcaption>Пример строки из&nbsp;письма</figcaption>
+              </figure>
+              <div class="ans">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>Что от вас хотят</p>
+                <p class="ans__main">Прийти лично: показать паспорт, сдать отпечатки пальцев и&nbsp;образец подписи.</p>
+              </div>
+              <div class="ans">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>К какому числу</p>
+                <p class="fig"><small>от</small>7<small>дней</small></p>
+                <p class="ans__more">Когда прийти&nbsp;— написано в&nbsp;письме. Срок идёт со&nbsp;дня, когда вы&nbsp;его получили.</p>
+              </div>
+              <div class="ans">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>Если не прийти</p>
+                <p class="ans__main">Дело прекратят.</p>
+                <p class="ans__more">В&nbsp;законе есть исключения.</p>
+              </div>
+            </div>
+            <div class="pane__b">
+              <h4 class="pane__h">Что делать</h4>
+              <ol class="steps">
+                <li><b>Найдите в&nbsp;письме, когда и&nbsp;куда прийти</b></li>
+                <li><b>Возьмите паспорт</b><span>И&nbsp;то, что ещё перечислено в&nbsp;письме.</span></li>
+                <li><b>Придите сами</b><span>Это самое строгое письмо: вместо вас прийти никто не&nbsp;может, доверенность не&nbsp;поможет.</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="pick__h" id="dokumenty"><button class="pick__opt" type="button" id="o-dokumenty" aria-expanded="false" aria-controls="p-dokumenty"><span class="pick__t">Нужны документы к&nbsp;делу</span><span class="pick__pl" lang="pl">dokumenty</span></button></h3>
+        <div class="pick__pane pane" id="p-dokumenty" role="region" aria-labelledby="o-dokumenty">
+          <div class="pane__in pane__in--2">
+            <div class="pane__a">
+              <figure class="slip">
+                <p class="slip__p paper" lang="pl">…wzywam do przedłożenia <mark class="mk" style="--i:0">dokumentów</mark> <mark class="mk" style="--i:1">w&nbsp;terminie 14&nbsp;dni</mark> od dnia doręczenia wezwania…</p>
+                <figcaption>Пример строки из&nbsp;письма</figcaption>
+              </figure>
+              <div class="ans">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>Что от вас хотят</p>
+                <p class="ans__main">Донести бумаги, которые подтверждают то, что вы&nbsp;написали в&nbsp;заявлении.</p>
+              </div>
+              <div class="ans">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>К какому числу</p>
+                <p class="fig"><small>от</small>14<small>дней</small></p>
+                <p class="ans__more">Точный срок написан в&nbsp;письме. Он&nbsp;идёт со&nbsp;дня, когда вы&nbsp;его получили.</p>
+              </div>
+              <div class="ans">
+                <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>Если не донести</p>
+                <p class="ans__main">Решение примут по&nbsp;тем бумагам, что уже есть в&nbsp;деле.</p>
+              </div>
+            </div>
+            <div class="pane__b">
+              <h4 class="pane__h">Что делать</h4>
+              <ol class="steps">
+                <li><b>Найдите в&nbsp;письме список документов</b><span>Оригиналы или копии&nbsp;— как там написано.</span></li>
+                <li><b>Документы не&nbsp;на&nbsp;польском отдайте присяжному переводчику</b></li>
+                <li><b>Напишите короткое письмо на&nbsp;польском</b><span>Номер дела, что прилагаете, дата и&nbsp;ваша подпись.</span></li>
+                <li><b>Передайте так, как сказано в&nbsp;письме</b><span>И&nbsp;сохраните подтверждение: квитанцию с&nbsp;почты или отметку ужонда на&nbsp;вашей копии.</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
         <p class="pick__alt">Не&nbsp;уверены, какой у&nbsp;вас случай? <a class="t" href="#">Загрузите фото письма</a>&nbsp;— определим вид и&nbsp;посчитаем последний день.</p>
-      </section>
+      </div>
 
       <section class="more" aria-labelledby="more-h">
         <h2 id="more-h">Вопросы, общие для любого везвания</h2>
@@ -979,6 +1106,13 @@ html.lenis body {
         bar.classList.toggle('is-off', off);
         bar.inert = off;
       }, { rootMargin: '0px 0px -96px 0px' }).observe(fin.querySelector('.final__go'));
+    }
+    // на этих страницах главная кнопка с 768 px живёт в шапке — она залита. У последней плашки со своей кнопкой
+    // шапочная снова становится контурной: залитая кнопка на экране одна
+    var hdr = document.querySelector('.hdr'), go = fin && fin.querySelector('.btn');
+    if (hdr && !document.getElementById('cta')) {
+      hdr.classList.add('is-cta');
+      if (io && go) new IntersectionObserver(function (e) { hdr.classList.toggle('is-cta', !e[0].isIntersecting); }).observe(go);
     }
   })();
 </script>
