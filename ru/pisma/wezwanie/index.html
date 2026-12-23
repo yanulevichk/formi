@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Везвание из ужонда: что делать и какой срок — Formi</title>
-<meta name="description" content="Везвание (wezwanie) — письмо, в котором ужонд просит исправить заявление, оплатить сбор, прийти лично или донести документы. Какие бывают, как посчитать последний день и что будет, если не ответить.">
+<meta name="description" content="Везвание (wezwanie) — письмо, в котором ужонд просит исправить заявление, оплатить сбор, прийти лично или донести документы. Выберите свой случай: срок, что будет, если не ответить, и что делать по шагам.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#10161d">
 <link rel="preconnect" href="https://cdn.onlyfonts.ai" crossorigin>
@@ -277,14 +277,16 @@ html.lenis body {
   }
 
   /* ═════ Внутренняя страница: письмо из ужонда или услуга ═════
-     Человек приходит сюда в день, когда получил письмо: с телефона, в тревоге. Поэтому сверху сразу короткий ответ,
-     дальше — по порядку его вопросов. Язык тот же, что на главной: графит, один голубой, плашки с галочкой, скругления.
-     Правила из разборов Балашова: кнопка одна залитая (19, 34), отступы вместо линий и подложек (41, 42),
-     текст по левому краю (49), зоны нажатия от 44 px (23), цифра с подписью (45, 47). */
+     Человек приходит сюда с одним вопросом, с телефона, в тревоге. Поэтому страница — не статья про всё сразу,
+     а выбор: сначала «что у вас», потом ответ только про это. Общее для всех случаев лежит ниже, в строках,
+     которые раскрываются по нажатию. Весь текст при этом остаётся в странице: его видят и поиск, и браузер без сценариев.
+     Правила из разборов Балашова: сначала убрать лишнее (4, 26), кнопка одна залитая (19, 34),
+     отступы вместо линий и подложек (41, 42), текст по левому краю (49), зоны нажатия от 44 px (23), цифра с подписью (45, 47). */
+  /* когда один ответ закрывается, а другой открывается, место на экране держит наш сценарий, а не браузер */
+  html{overflow-anchor:none}
   .pg{padding:calc(var(--edge)*2 + var(--hdr-h) + env(safe-area-inset-top,0px) + 12px) var(--pad) 56px;overflow-x:clip}
   .pg__in{max-width:1160px;margin:0 auto}
-  .pg a.t{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(244,246,248,.4);text-underline-offset:4px}
-  .pg a.t:hover{text-decoration-color:currentColor}
+  .pg h2{font-size:clamp(1.4rem,1.08rem + 1.35vw,2rem);line-height:1.12}
   [lang="pl"]{font-style:normal}
 
   /* путь к странице */
@@ -294,55 +296,92 @@ html.lenis body {
   .crumbs a{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;text-decoration:underline;text-decoration-color:rgba(154,165,177,.5);text-underline-offset:4px;transition:color .25s}
   .crumbs a:hover{color:var(--ink)}
 
-  /* верх: вопрос человека, ответ в двух строках и карточка «Коротко» */
-  .top{display:grid;gap:32px}
+  /* верх: вопрос человека и ответ в двух строках */
   .top h1{margin:0;max-width:15em;font:500 clamp(1.75rem,1.15rem + 2.5vw,3.1rem)/1.08 var(--display);letter-spacing:-.025em;text-wrap:balance}
   .top__lead{margin:16px 0 0;max-width:46ch;color:rgba(244,246,248,.9);font-size:clamp(1.05rem,1rem + .3vw,1.2rem);line-height:1.55;text-wrap:pretty}
   .pcta{display:none;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}
   .pnote{margin:14px 0 0;color:rgba(244,246,248,.74);font-size:.95rem;line-height:1.5;text-wrap:balance}
-  /* карточка: плашка 10 + поле 16 = 26, как у экрана «то же письмо в Formi» на главной */
-  .brief{border:1px solid var(--line);border-radius:26px;background:var(--graphite-2);padding:20px 16px 22px}
-  .brief__t{margin:0 0 16px}
-  .brief__i + .brief__i{margin-top:20px}
+  /* на телефоне кнопки живут в нижней полосе, поэтому и приписка к ним сверху не нужна */
+  .top .pnote{display:none}
 
-  /* «На этой странице»: на телефоне свёрнуто, на компьютере — столбик слева, который едет вместе с текстом */
-  .toc{margin-top:32px;border-radius:16px;background:var(--surface)}
-  .toc summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 16px;border-radius:16px;font-weight:500;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
-  .toc summary::-webkit-details-marker{display:none}
-  .toc summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-3px) rotate(45deg);transition:transform .3s var(--ease)}
-  .toc[open] summary::after{transform:translateY(2px) rotate(-135deg)}
-  .toc summary:active{background:rgba(244,246,248,.06)}
-  .toc ol{list-style:none;margin:0;padding:0 8px 8px}
-  .toc a{display:flex;align-items:center;min-height:44px;padding:0 8px;border-radius:10px;color:rgba(244,246,248,.86);line-height:1.3;transition:background .12s,color .25s}
-  .toc a:active{background:rgba(244,246,248,.1)}
-  @media (hover:hover){.toc a:hover{color:#fff;background:rgba(244,246,248,.06)}}
+  /* ── Выбор своего случая. На телефоне — строки, ответ открывается прямо под нажатой.
+        На компьютере — строки слева, ответ справа. Без сценариев все ответы просто идут подряд. ── */
+  .pick{margin-top:36px;scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2)}
+  .pick__hint{margin:10px 0 0;max-width:54ch;color:rgba(244,246,248,.74);font-size:.95rem;line-height:1.5;text-wrap:pretty}
+  .pick__list{display:grid;gap:8px;margin-top:20px}
+  .pick__h{margin:0;font:inherit;letter-spacing:0;scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2 + 8px)}
+  .pick__opt{position:relative;display:grid;justify-items:start;align-content:center;gap:6px;width:100%;min-height:64px;margin:0;padding:12px 52px 12px 16px;border:0;border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;-webkit-tap-highlight-color:transparent;transition:background .15s}
+  .pick__t{font-weight:600;font-size:1.0625rem;line-height:1.3}
+  .js .pick__opt{cursor:pointer}
+  .js .pick__opt::after{content:"";position:absolute;right:21px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .3s var(--ease)}
+  .js .pick__opt[aria-expanded="true"]::after{transform:translateY(4px) rotate(-135deg)}
+  .js .pick__opt[aria-expanded="true"]{background:#212c38}
+  .js .pick__opt:active{background:#26323f}
+  @media (hover:hover){.js .pick__opt:hover{background:#1e2833}.js .pick__opt[aria-expanded="true"]:hover{background:#212c38}}
+  /* польские слова — как на бумаге из ужонда, русские — как всё в Formi */
+  .pl{display:inline-block;margin:0;padding:5px 9px;border-radius:4px;background:#f3f1ec;color:#1b232c;font:600 .8125rem/1.25 var(--font)}
+  .pl + .pl{margin-left:6px}
+  .pick__pane{padding:14px 16px 26px}
+  .js .pick__pane{display:none}
+  .js .pick__pane.is-open{display:block}
+  .anim .pick__pane.is-open{animation:pane-in .32s var(--ease)}
+  @keyframes pane-in{from{opacity:0;transform:translateY(-6px)}}
+  .pick__alt{margin:20px 0 0;max-width:54ch;color:rgba(244,246,248,.86);line-height:1.55}
+  .pg a.t{display:inline-block;padding:10px 0;margin:-10px 0;border-radius:8px;color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:rgba(244,246,248,.4);text-underline-offset:4px}
+  .pg a.t:hover{text-decoration-color:currentColor}
 
-  /* разделы */
-  .sec{padding-top:56px;scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2)}
-  .pg h2{font-size:clamp(1.4rem,1.08rem + 1.35vw,2rem);line-height:1.12}
-  .sec > p{margin:14px 0 0;max-width:62ch;color:rgba(244,246,248,.86);line-height:1.6;text-wrap:pretty}
-
-  /* четыре вида везвания. Польские слова — как на бумаге из ужонда, русские — как всё в Formi.
-     Без подложек и рамок: карточки в сетке разделяет только воздух (ролик 28) */
-  .kinds{list-style:none;display:grid;gap:36px;margin:28px 0 0;padding:0}
-  .kind__pl{display:inline-block;margin:0;padding:6px 10px;border-radius:4px;background:#f3f1ec;color:#1b232c;font:600 .8125rem/1.25 var(--font)}
-  .kind__t{margin:12px 0 0;font:600 1.15rem/1.25 var(--font);letter-spacing:0}
-  .kind__d{margin:6px 0 0;max-width:44ch;color:rgba(244,246,248,.86);line-height:1.5}
-  .kind__f{display:grid;gap:8px;margin:14px 0 0}
-  .kind__f div{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:12px;align-items:baseline}
-  .kind__f dt{color:var(--muted);font-size:.875rem;line-height:1.4}
-  .kind__f dd{margin:0;font-weight:500;line-height:1.4}
-  /* единственное красное на странице — по смыслу: здесь молчание стоит дороже всего (ролики 9, 15, 40) */
-  .kind__hot{display:block;margin-top:2px;color:#ff9d8f;font-size:.875rem;font-weight:500}
+  /* внутри ответа: одна строка «что это», два главных факта, потом шаги */
+  .pane__d{margin:0;max-width:52ch;color:rgba(244,246,248,.9);line-height:1.55;text-wrap:pretty}
+  .pane__d + .pane__d{margin-top:12px}
+  .facts{display:grid;gap:16px;margin:20px 0 0}
+  .facts div{display:grid;gap:3px;align-content:start}
+  .facts dt{color:var(--muted);font-size:.875rem;line-height:1.4}
+  .facts dd{margin:0;font-weight:600;font-size:1.0625rem;line-height:1.35;text-wrap:pretty}
+  .facts small{display:block;margin-top:3px;color:rgba(244,246,248,.74);font-size:.875rem;font-weight:400;line-height:1.45}
+  /* красное — только по смыслу: там, где молчание или промедление стоит дороже всего (ролики 9, 15, 40) */
+  .hot{color:#ff9d8f}
+  .facts .hot,.pane__more.hot{color:#ff9d8f;font-weight:500}
+  .pane__h{margin:26px 0 0;font:600 1rem/1.3 var(--font);letter-spacing:0;color:var(--ink)}
+  .pane__go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:22px;padding:0 20px;border:1px solid rgba(244,246,248,.28);border-radius:var(--r-ctl);font-weight:500;color:var(--ink);transition:background .12s,border-color .25s}
+  .pane__go:hover{border-color:var(--ink)}
+  .pane__go:active{background:rgba(244,246,248,.1)}
+  .pane__more{margin:18px 0 0;max-width:52ch;color:rgba(244,246,248,.86);line-height:1.55;text-wrap:pretty}
 
   /* правила списком: главное слово — жирным, объяснение — следом */
-  .rules{list-style:none;display:grid;gap:18px;margin:24px 0 0;padding:0;max-width:62ch}
+  .rules{list-style:none;display:grid;gap:18px;margin:0;padding:0;max-width:62ch}
   .rules li{display:grid;gap:4px}
   .rules b{font-weight:600;line-height:1.4}
   .rules span{color:rgba(244,246,248,.86);line-height:1.55;text-wrap:pretty}
+  .pane .rules{margin-top:20px}
+
+  /* шаги на этой странице всегда в две колонки: номер и текст */
+  .pg .steps{margin-top:14px;max-width:62ch}
+  .pg .steps li{grid-template-columns:36px minmax(0,1fr);padding-bottom:20px}
+  .pg .steps li::before{grid-row:1/span 2}
+  .pg .steps li::after{top:40px;bottom:4px}
+  .pg .steps li > span{grid-column:2;padding-top:0}
+  .pg .steps b{line-height:1.3;padding:8px 0 4px}
+
+  /* ── Вопросы, общие для всех случаев: закрытые строки. Открыл — прочитал только своё. ── */
+  .more{margin-top:56px}
+  .more__list{display:grid;gap:8px;margin-top:20px}
+  .fold{scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2 + 8px)}
+  .fold summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 16px;border-radius:16px;background:var(--surface);font-weight:500;line-height:1.3;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;transition:background .15s}
+  .fold summary::-webkit-details-marker{display:none}
+  .fold summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 4px 0;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .3s var(--ease)}
+  .fold[open] summary::after{transform:translateY(4px) rotate(-135deg)}
+  .fold[open] summary{background:#212c38}
+  .fold summary:active{background:#26323f}
+  @media (hover:hover){.fold summary:hover{background:#1e2833}.fold[open] summary:hover{background:#212c38}}
+  .fold__in{padding:18px 16px 26px}
+  .anim .fold[open] .fold__in{animation:pane-in .32s var(--ease)}
+  .fold__in > p{margin:0;max-width:62ch;color:rgba(244,246,248,.86);line-height:1.6;text-wrap:pretty}
+  .fold__in > * + p,.fold__in > p + *{margin-top:16px}
+  .fold__h{margin:26px 0 0;font:600 1rem/1.3 var(--font);letter-spacing:0}
+  .fold__h + *{margin-top:14px!important}
 
   /* счёт дней на примере: день доставки пустой, дальше дни по порядку, последний обведён голубым */
-  .cal{margin:32px 0 0;max-width:440px}
+  .cal{margin:28px 0 0;max-width:440px}
   .cal + .cal{margin-top:28px}
   .cal__row{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:0;padding:0}
   .cal__d{display:grid;justify-items:center;gap:6px;padding:10px 0 9px;border-radius:10px;background:var(--surface)}
@@ -355,33 +394,25 @@ html.lenis body {
   .cal__row--we{grid-template-columns:repeat(4,minmax(0,56px))}
   .cal__d.is-x b{text-decoration:line-through;text-decoration-thickness:1.5px}
   .cal figcaption{margin-top:12px;color:rgba(244,246,248,.86);font-size:.95rem;line-height:1.5;text-wrap:pretty}
-  /* движение одно и по делу: дни отсчитываются по очереди, когда пример доехал до экрана */
+  /* движение одно и по делу: дни отсчитываются по очереди, когда пример показался на экране */
   .anim .cal:not(.is-on) .cal__d[style]{opacity:.25}
   .anim .cal.is-on .cal__d[style]{animation:cal-in .4s var(--ease) calc(var(--i)*.13s + .1s) backwards}
   @keyframes cal-in{from{opacity:.25;transform:translateY(6px)}}
 
-  /* шаги на этой странице всегда в две колонки: номер и текст */
-  .pg .steps{margin-top:28px;max-width:62ch}
-  .pg .steps li{grid-template-columns:36px minmax(0,1fr)}
-  .pg .steps li::before{grid-row:1/span 2}
-  .pg .steps li > span{grid-column:2;padding-top:0}
-  .pg .steps b{line-height:1.3;padding:8px 0 4px}
-  .after{margin-top:22px!important}
-
   /* что приложить: кружки без заливки, как список дел */
-  .docs{gap:16px;margin-top:24px;max-width:62ch}
+  .docs{gap:16px;margin-top:0;max-width:62ch}
   .docs li{display:grid;gap:2px}
   .docs b{font-weight:500;line-height:1.4}
   .docs span{color:var(--muted);font-size:.9375rem;line-height:1.45}
 
   /* сколько стоит: слева за что, справа сколько */
-  .costs{display:grid;gap:16px;margin:24px 0 0;max-width:62ch}
+  .costs{display:grid;gap:16px;margin:0;max-width:62ch}
   .costs div{display:grid;gap:2px 20px}
   .costs dt{color:rgba(244,246,248,.86);line-height:1.45}
   .costs dd{margin:0;font-weight:600;line-height:1.45}
 
   /* что делаем и чего не делаем */
-  .does{display:grid;gap:32px;margin:28px 0 0}
+  .does{display:grid;gap:28px;margin:0}
   .does h3{margin:0 0 14px;font:600 1.05rem/1.3 var(--font);letter-spacing:0}
   .does ul{list-style:none;display:grid;gap:12px;margin:0;padding:0}
   .does li{position:relative;padding-left:28px;line-height:1.5;text-wrap:pretty}
@@ -390,9 +421,16 @@ html.lenis body {
   .does__no li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%239aa5b1' stroke-width='2' stroke-linecap='round' d='M4.5 4.5l7 7M11.5 4.5l-7 7'/%3E%3C/svg%3E")}
   .does__no li{color:rgba(244,246,248,.86)}
 
+  /* откуда это известно */
+  .src__list{list-style:none;display:grid;gap:8px;margin:0;padding:0;max-width:62ch}
+  .src__list a{display:inline-block;padding:11px 0;border-radius:8px;color:var(--ink);line-height:1.35;text-decoration:underline;text-decoration-color:rgba(244,246,248,.4);text-underline-offset:4px}
+  .src__list a:hover{text-decoration-color:currentColor}
+  .src__list span{display:block;color:var(--muted);font-size:.875rem;line-height:1.45}
+  .src__who{padding:14px 16px;border:1px dashed #46525f;border-radius:14px;color:var(--muted)!important;font-size:.9375rem;line-height:1.45!important}
+
   /* плашка с действием в конце. На телефоне в ней свои кнопки, а нижняя полоса на это время уезжает:
      залитая кнопка на экране остаётся одна */
-  .final{margin-top:64px;padding:26px 20px 24px;border-radius:28px;background:var(--surface);scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2)}
+  .final{margin-top:56px;padding:26px 20px 24px;border-radius:28px;background:var(--surface);scroll-margin-top:calc(var(--hdr-h) + var(--edge)*2)}
   .final p{margin:12px 0 0;max-width:46ch;color:rgba(244,246,248,.86);line-height:1.55;text-wrap:pretty}
   .final__go{display:grid;gap:10px;margin-top:22px}
   .final__alt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:1px solid rgba(244,246,248,.28);border-radius:var(--r-ctl);font-weight:500;color:var(--ink);transition:background .12s,border-color .25s}
@@ -402,56 +440,55 @@ html.lenis body {
   .bar{transition:transform .4s var(--ease)}
   .bar.is-off{transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom,0px)))}
 
-  /* откуда это известно */
-  .src__list{list-style:none;display:grid;gap:8px;margin:14px 0 0;padding:0;max-width:62ch}
-  .src__list a{display:inline-block;padding:11px 0;border-radius:8px;color:var(--ink);line-height:1.35;text-decoration:underline;text-decoration-color:rgba(244,246,248,.4);text-underline-offset:4px}
-  .src__list a:hover{text-decoration-color:currentColor}
-  .src__list span{display:block;color:var(--muted);font-size:.875rem;line-height:1.45}
-  .src__who{margin:24px 0 0!important;padding:14px 16px;border:1px dashed #46525f;border-radius:14px;color:var(--muted)!important;font-size:.9375rem;line-height:1.45!important}
-  .next{margin-top:40px}
-  .next a{display:inline-block;padding:12px 0;border-radius:8px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(244,246,248,.4);text-underline-offset:4px}
+  /* самый низ: оговорка и соседние страницы */
+  .tail{margin-top:32px}
+  .tail p{margin:0;max-width:62ch;color:var(--muted);font-size:.9375rem;line-height:1.5;text-wrap:pretty}
+  .next{display:grid;justify-items:start;margin-top:14px}
+  .next a{display:inline-block;padding:11px 0;border-radius:8px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(244,246,248,.4);text-underline-offset:4px}
   .next a:hover{text-decoration-color:currentColor}
 
-
   @media (prefers-reduced-motion:reduce){
-    :root:not(.force-motion) .bar,:root:not(.force-motion) .toc summary::after{transition:none}
+    :root:not(.force-motion) .bar,:root:not(.force-motion) .fold summary::after,:root:not(.force-motion) .pick__opt::after{transition:none}
   }
 
-  @media (max-width:359px){
-    .kind__f div{grid-template-columns:minmax(0,1fr);gap:2px}
-  }
   @media (min-width:560px){
+    .facts{grid-template-columns:1fr 1fr;gap:16px 32px}
     .costs div{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
     .costs dd{text-align:right}
     .final{padding:32px 28px 30px}
     .final__go{grid-template-columns:auto auto;justify-content:start;gap:12px}
   }
   @media (min-width:760px){
-    .kinds{grid-template-columns:1fr 1fr;gap:44px 48px}
-    .does{grid-template-columns:1fr 1fr;gap:48px}
+    .does{grid-template-columns:1fr 1fr;gap:40px}
   }
   @media (min-width:768px){
     .pg{padding-top:calc(var(--edge)*2 + var(--hdr-h) + 28px);padding-bottom:80px}
     .pcta{display:flex}
+    .top .pnote{display:block}
   }
+  /* компьютер: слева выбор, справа ответ. Все ответы лежат в одной клетке справа, виден один — выбранный */
   @media (min-width:901px){
     .pg{padding-left:clamp(28px,3.6vw,64px);padding-right:clamp(28px,3.6vw,64px);padding-top:calc(var(--edge)*2 + var(--hdr-h) + 44px)}
-    .top{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:start;gap:clamp(40px,6vw,96px)}
-    .brief{max-width:400px;padding:26px 22px 26px}
-    .sec{padding-top:72px}
+    .pick{margin-top:64px}
+    .js .pick__list{grid-template-columns:minmax(0,380px) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);align-items:start;margin-top:28px}
+    .js .pick--4 .pick__list{grid-template-rows:repeat(4,auto) 1fr}
+    .js .pick--6 .pick__list{grid-template-rows:repeat(6,auto) 1fr}
+    .js .pick__h{grid-column:1}
+    .js .pick__pane{grid-column:2;padding:6px 0 0}
+    .js .pick--4 .pick__pane{grid-row:1/span 5}
+    .js .pick--6 .pick__pane{grid-row:1/span 7}
+    .js .pick__opt::after{transform:translateX(-2px) rotate(-45deg);margin-top:-5px;opacity:0;transition:opacity .2s}
+    .js .pick__opt[aria-expanded="true"]::after{transform:translateX(-2px) rotate(-45deg);opacity:1;border-color:var(--ink)}
+    /* выбранная строка обведена светлым: голубой остаётся только у главной кнопки */
+    .js .pick__opt[aria-expanded="true"]{box-shadow:inset 0 0 0 1.5px rgba(244,246,248,.55)}
+    .anim .pick__pane.is-open{animation-name:pane-side}
+    .pane__d{font-size:1.0625rem}
+    .more{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);align-items:start;margin-top:88px}
+    .more__list{margin-top:0}
     .final{margin-top:88px;padding:44px 44px 40px;border-radius:32px}
+    .tail{margin-top:40px}
   }
-  /* компьютер: слева «На этой странице», справа текст в удобную для чтения ширину */
-  @media (min-width:1040px){
-    .body{display:grid;grid-template-columns:240px minmax(0,720px);align-items:start;gap:clamp(48px,6vw,104px);margin-top:80px}
-    .txt > .sec:first-child{padding-top:0}
-    .toc{position:sticky;top:calc(var(--hdr-h) + var(--edge)*2 + 28px);margin:0;background:none;border-radius:0}
-    .js .toc summary{min-height:0;padding:0 0 10px;color:var(--muted);font-size:.875rem;font-weight:400;cursor:default;pointer-events:none}
-    .js .toc summary::after{content:none}
-    .toc ol{margin-left:-12px;padding:0}
-    .toc a{padding:0 12px;font-size:.95rem}
-    .toc a[aria-current]{color:#fff;background:var(--surface)}
-  }
+  @keyframes pane-side{from{opacity:0;transform:translateX(-8px)}}
 </style>
 </head>
 <body>
@@ -462,7 +499,7 @@ html.lenis body {
   </a>
   <nav class="hdr__nav" aria-label="Разделы">
     <a href="../../../ru/#how">Как это работает</a>
-    <a href="#top" aria-current="page">Письма из ужонда</a>
+    <a href="../../../ru/pisma/" aria-current="page">Письма из ужонда</a>
     <span>Цены <small>скоро</small></span>
     <span>Вопросы и ответы <small>скоро</small></span>
   </nav>
@@ -473,7 +510,7 @@ html.lenis body {
   </div>
   <nav class="menu" id="menu" aria-label="Меню">
     <a href="../../../ru/#how">Как это работает</a>
-    <a href="#top" aria-current="page">Письма из ужонда</a>
+    <a href="../../../ru/pisma/" aria-current="page">Письма из ужонда</a>
     <span class="menu__soon">Цены <small>скоро</small></span>
     <span class="menu__soon">Вопросы и ответы <small>скоро</small></span>
   </nav>
@@ -485,240 +522,244 @@ html.lenis body {
       <nav aria-label="Где вы на сайте">
         <ol class="crumbs">
           <li><a href="../../../ru/">Главная</a></li>
-          <li>Письма из&nbsp;ужонда</li>
+          <li><a href="../../../ru/pisma/">Письма из&nbsp;ужонда</a></li>
           <li aria-current="page">Везвание</li>
         </ol>
       </nav>
 
-      <div class="top">
-        <div class="top__main">
-          <h1>Пришло везвание из&nbsp;ужонда. Что&nbsp;делать?</h1>
-          <p class="top__lead">Везвание (<span class="nb">по-польски</span> <span lang="pl">wezwanie</span>)&nbsp;— письмо, в&nbsp;котором ужонд просит вас что-то сделать по&nbsp;вашему делу: исправить заявление, оплатить сбор, прийти лично или донести документы. Это не&nbsp;отказ. Но&nbsp;у&nbsp;письма есть срок, и&nbsp;он&nbsp;уже идёт.</p>
-          <div class="pcta">
-            <a class="btn" id="cta" href="#">Разобрать ситуацию</a>
-            <a class="link" href="#">Загрузить фото письма</a>
-          </div>
-          <p class="pnote">Первый разбор&nbsp;— бесплатно. Цена известна заранее. Мы&nbsp;частный сервис, не&nbsp;ужонд.</p>
+      <header class="top">
+        <h1>Пришло везвание из&nbsp;ужонда. Что&nbsp;делать?</h1>
+        <p class="top__lead">Везвание (<span class="nb">по-польски</span> <span lang="pl">wezwanie</span>)&nbsp;— это не&nbsp;отказ. Ужонд просит <span class="nb">что-то</span> сделать по&nbsp;вашему делу и&nbsp;даёт на&nbsp;это срок. Срок уже идёт.</p>
+        <div class="pcta">
+          <a class="btn" id="cta" href="#">Разобрать ситуацию</a>
+          <a class="link" href="#">Загрузить фото письма</a>
         </div>
+        <p class="pnote">Первый разбор&nbsp;— бесплатно. Цена известна заранее. Мы&nbsp;частный сервис, не&nbsp;ужонд.</p>
+      </header>
 
-        <section class="brief" aria-labelledby="brief-h">
-          <h2 class="brief__t" id="brief-h">Коротко</h2>
-          <div class="brief__i">
-            <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>Что это за&nbsp;письмо</p>
-            <p class="ans__main">Просьба ужонда, а&nbsp;не&nbsp;решение по&nbsp;делу.</p>
-            <p class="ans__more">Ответите в&nbsp;срок&nbsp;— ужонд продолжит рассматривать дело.</p>
-          </div>
-          <div class="brief__i">
-            <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>Сколько у&nbsp;вас времени</p>
-            <p class="ans__main">Столько, сколько написано в&nbsp;письме.</p>
-            <p class="ans__more">По&nbsp;закону&nbsp;— не&nbsp;меньше 7&nbsp;дней, на&nbsp;документы к&nbsp;делу&nbsp;— не&nbsp;меньше&nbsp;14. Первый день срока&nbsp;— следующий после того, как вы&nbsp;получили письмо.</p>
-          </div>
-          <div class="brief__i">
-            <p class="plate"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#44b4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.500 8.400l3 3 6-6.600"/></svg>Что будет, если не&nbsp;ответить</p>
-            <p class="ans__main">Заявление могут оставить без рассмотрения, а&nbsp;дело&nbsp;— прекратить.</p>
-            <p class="ans__more">Зависит от&nbsp;вида письма. Их&nbsp;четыре&nbsp;— они ниже.</p>
-          </div>
-        </section>
-      </div>
+      <section class="pick pick--4" id="vidy" aria-labelledby="vidy-h">
+        <h2 id="vidy-h">Что просит ваше письмо?</h2>
+        <p class="pick__hint">Выберите свой случай&nbsp;— покажем только то, что к&nbsp;нему относится. Слова на&nbsp;светлой плашке ищите в&nbsp;тексте письма.</p>
+        <div class="pick__list">
 
-      <div class="body">
-        <details class="toc">
-          <summary>На&nbsp;этой странице</summary>
-          <ol>
-            <li><a href="#vidy">Четыре вида везвания</a></li>
-            <li><a href="#srok">Как посчитать последний день</a></li>
-            <li><a href="#shagi">Что делать по&nbsp;шагам</a></li>
-            <li><a href="#prilozhit">Что приложить к&nbsp;ответу</a></li>
-            <li><a href="#stoimost">Сколько это стоит</a></li>
-            <li><a href="#oshibki">Чего не&nbsp;делать</a></li>
-            <li><a href="#formi">Чем помогает Formi</a></li>
-            <li><a href="#istochniki">Откуда эти сведения</a></li>
-          </ol>
-        </details>
-
-        <div class="txt">
-          <section class="sec" id="vidy" aria-labelledby="vidy-h">
-            <h2 id="vidy-h">Четыре вида везвания</h2>
-            <p>Письмо называется одинаково, а&nbsp;просят в&nbsp;нём о&nbsp;разном. На&nbsp;светлой плашке&nbsp;— польские слова, по&nbsp;которым вид узнают в&nbsp;тексте. Сроки ниже&nbsp;— самые короткие, какие разрешает закон. Ваш срок написан в&nbsp;вашем письме.</p>
-            <ul class="kinds">
-              <li class="kind">
-                <p class="kind__pl" lang="pl">braki formalne</p>
-                <h3 class="kind__t">В&nbsp;заявлении чего-то не&nbsp;хватает</h3>
-                <p class="kind__d">Это формальные недостатки: например, нет подписи или не&nbsp;заполнено обязательное поле.</p>
-                <dl class="kind__f">
-                  <div><dt>Срок</dt><dd>не&nbsp;меньше 7&nbsp;дней</dd></div>
-                  <div><dt>Если не&nbsp;ответить</dt><dd>заявление оставят без рассмотрения</dd></div>
-                </dl>
-              </li>
-              <li class="kind">
-                <p class="kind__pl" lang="pl">opłata</p>
-                <h3 class="kind__t">Не&nbsp;оплачен сбор</h3>
-                <p class="kind__d">Заявление подано, а&nbsp;сбор за&nbsp;него не&nbsp;оплачен.</p>
-                <dl class="kind__f">
-                  <div><dt>Срок</dt><dd>от&nbsp;7 до&nbsp;14&nbsp;дней</dd></div>
-                  <div><dt>Если не&nbsp;ответить</dt><dd>заявление вернут; это можно обжаловать</dd></div>
-                </dl>
-              </li>
-              <li class="kind">
-                <p class="kind__pl" lang="pl">osobiste stawiennictwo</p>
-                <h3 class="kind__t">Нужно прийти лично</h3>
-                <p class="kind__d">Показать паспорт, сдать отпечатки пальцев и&nbsp;образец подписи.</p>
-                <dl class="kind__f">
-                  <div><dt>Срок</dt><dd>не&nbsp;меньше 7&nbsp;дней</dd></div>
-                  <div><dt>Если не&nbsp;прийти</dt><dd>дело прекратят; в&nbsp;законе есть исключения <span class="kind__hot">Самое строгое: вместо вас прийти никто не&nbsp;может</span></dd></div>
-                </dl>
-              </li>
-              <li class="kind">
-                <p class="kind__pl" lang="pl">dokumenty</p>
-                <h3 class="kind__t">Нужны документы к&nbsp;делу</h3>
-                <p class="kind__d">Бумаги, которые подтверждают то, что вы&nbsp;написали в&nbsp;заявлении.</p>
-                <dl class="kind__f">
-                  <div><dt>Срок</dt><dd>не&nbsp;меньше 14&nbsp;дней</dd></div>
-                  <div><dt>Если не&nbsp;ответить</dt><dd>решение примут по&nbsp;тем бумагам, что уже есть в&nbsp;деле</dd></div>
-                </dl>
-              </li>
-            </ul>
-            <p>Личная явка и&nbsp;документы к&nbsp;делу описаны по&nbsp;правилам для дел о&nbsp;побыте: временном, постоянном и&nbsp;резидента&nbsp;ЕС.</p>
-          </section>
-
-          <section class="sec" id="srok" aria-labelledby="srok-h">
-            <h2 id="srok-h">Как посчитать последний день</h2>
-            <p>Считают календарные дни&nbsp;— вместе с&nbsp;субботами, воскресеньями и&nbsp;праздниками.</p>
-            <ul class="rules">
-              <li><b>День, когда вы&nbsp;получили письмо, не&nbsp;считается</b><span>Первый день срока&nbsp;— следующий.</span></li>
-              <li><b>Последний день выпал на&nbsp;субботу, воскресенье или праздник</b><span>Он&nbsp;переносится на&nbsp;ближайший рабочий день.</span></li>
-              <li><b>Письмо лежало на&nbsp;почте, и&nbsp;вы&nbsp;его не&nbsp;забрали</b><span>Через 14&nbsp;дней хранения оно считается вручённым. Срок идёт, даже если письма вы&nbsp;не&nbsp;видели.</span></li>
-              <li><b>Ответ сдан вовремя</b><span>Если до&nbsp;конца срока вы&nbsp;отдали его в&nbsp;ужонд, сдали на&nbsp;почту <span lang="pl">Poczta Polska</span> или отправили на&nbsp;адрес ужонда в&nbsp;<span lang="pl">e-Doręczenia</span>.</span></li>
-            </ul>
-
-            <figure class="cal">
-              <div role="img" aria-label="Пример: письмо получили во вторник, срок семь дней. Вторник не считается, среда — первый день, следующий вторник — седьмой и последний.">
-                <ol class="cal__row" aria-hidden="true">
-                  <li class="cal__d is-off"><i>Вт</i><b>0</b></li>
-                  <li class="cal__d" style="--i:0"><i>Ср</i><b>1</b></li>
-                  <li class="cal__d" style="--i:1"><i>Чт</i><b>2</b></li>
-                  <li class="cal__d" style="--i:2"><i>Пт</i><b>3</b></li>
-                  <li class="cal__d" style="--i:3"><i>Сб</i><b>4</b></li>
-                  <li class="cal__d" style="--i:4"><i>Вс</i><b>5</b></li>
-                  <li class="cal__d" style="--i:5"><i>Пн</i><b>6</b></li>
-                  <li class="cal__d is-last" style="--i:6"><i>Вт</i><b>7</b></li>
-                </ol>
-              </div>
-              <figcaption>Письмо получили во&nbsp;вторник, срок&nbsp;— 7&nbsp;дней. Этот вторник не&nbsp;считается, суббота и&nbsp;воскресенье считаются. Последний день&nbsp;— следующий вторник.</figcaption>
-            </figure>
-            <figure class="cal">
-              <div role="img" aria-label="Пример: седьмой день выпал на субботу. Последним днём становится понедельник.">
-                <ol class="cal__row cal__row--we" aria-hidden="true">
-                  <li class="cal__d"><i>Пт</i><b>6</b></li>
-                  <li class="cal__d is-off is-x"><i>Сб</i><b>7</b></li>
-                  <li class="cal__d is-off"><i>Вс</i><b></b></li>
-                  <li class="cal__d is-last"><i>Пн</i><b>7</b></li>
-                </ol>
-              </div>
-              <figcaption>Седьмой день выпал на&nbsp;субботу&nbsp;— последним днём становится понедельник.</figcaption>
-            </figure>
-          </section>
-
-          <section class="sec" id="shagi" aria-labelledby="shagi-h">
-            <h2 id="shagi-h">Что делать по&nbsp;шагам</h2>
+          <h3 class="pick__h" id="braki"><button class="pick__opt" type="button" id="o-braki" aria-expanded="false" aria-controls="p-braki"><span class="pl" lang="pl">braki formalne</span><span class="pick__t">В&nbsp;заявлении <span class="nb">чего-то</span> не&nbsp;хватает</span></button></h3>
+          <div class="pick__pane pane" id="p-braki" role="region" aria-labelledby="o-braki">
+            <p class="pane__d">Это формальные недостатки: в&nbsp;заявлении нет <span class="nb">чего-то</span> обязательного. Чего именно&nbsp;— перечислено в&nbsp;письме.</p>
+            <dl class="facts">
+              <div><dt>Срок по&nbsp;закону</dt><dd>не&nbsp;меньше 7&nbsp;дней <small>Ваш срок написан в&nbsp;письме и&nbsp;идёт со&nbsp;дня, когда вы&nbsp;его получили.</small></dd></div>
+              <div><dt>Если не&nbsp;ответить</dt><dd>заявление оставят без рассмотрения</dd></div>
+            </dl>
+            <h4 class="pane__h">Что делать</h4>
             <ol class="steps">
-              <li><b>Запишите день, когда получили письмо</b><span>От&nbsp;него считается срок. Конверт не&nbsp;выбрасывайте: на&nbsp;нём есть даты.</span></li>
-              <li><b>Найдите в&nbsp;письме три вещи</b><span>Что просят. К&nbsp;какому числу или за&nbsp;сколько дней. Как передать ответ.</span></li>
-              <li><b>Посчитайте последний день</b><span>По&nbsp;правилам выше. Не&nbsp;оставляйте ответ на&nbsp;последний день.</span></li>
-              <li><b>Соберите то, что просят</b><span>Ровно по&nbsp;списку из&nbsp;письма. Документы не&nbsp;на&nbsp;польском&nbsp;— с&nbsp;присяжным переводом.</span></li>
-              <li><b>Напишите короткое письмо на&nbsp;польском</b><span>Номер дела, что прилагаете, дата и&nbsp;ваша подпись.</span></li>
-              <li><b>Передайте ответ так, как сказано в&nbsp;везвании</b><span>Обычно это одно из&nbsp;трёх: принести в&nbsp;ужонд, отправить заказным письмом через <span lang="pl">Poczta Polska</span> или на&nbsp;адрес ужонда в&nbsp;<span lang="pl">e-Doręczenia</span>. Ужонды принимают <span class="nb">по-разному</span>: в&nbsp;Варшаве бумаги по&nbsp;формальным недостаткам просят приносить лично.</span></li>
+              <li><b>Найдите в&nbsp;письме, чего не&nbsp;хватает</b><span>И&nbsp;к&nbsp;какому числу это нужно донести.</span></li>
+              <li><b>Соберите ровно то, что просят</b><span>Документы не&nbsp;на&nbsp;польском&nbsp;— с&nbsp;присяжным переводом.</span></li>
+              <li><b>Передайте так, как сказано в&nbsp;письме</b><span>Ужонды принимают <span class="nb">по-разному</span>: в&nbsp;Варшаве бумаги по&nbsp;формальным недостаткам просят приносить лично.</span></li>
               <li><b>Сохраните подтверждение</b><span>Квитанцию с&nbsp;почты или отметку ужонда о&nbsp;приёме на&nbsp;вашей копии.</span></li>
             </ol>
-            <p class="after">Если вас зовут лично, шаги 4–7 не&nbsp;нужны: придите в&nbsp;назначенный день с&nbsp;паспортом.</p>
-          </section>
+          </div>
 
-          <section class="sec" id="prilozhit" aria-labelledby="prilozhit-h">
-            <h2 id="prilozhit-h">Что приложить к&nbsp;ответу</h2>
-            <ul class="todo docs">
-              <li><b>Сопроводительное письмо на&nbsp;польском</b><span>С&nbsp;номером дела и&nbsp;вашей подписью.</span></li>
-              <li><b>Документы из&nbsp;списка в&nbsp;везвании</b><span>Оригиналы или копии&nbsp;— как написано в&nbsp;письме.</span></li>
-              <li><b>Присяжный перевод</b><span>К&nbsp;каждому документу не&nbsp;на&nbsp;польском.</span></li>
-              <li><b>Подтверждение оплаты</b><span>Если просили оплатить сбор.</span></li>
-              <li><b>Доверенность</b><span>Если ответ за&nbsp;вас подаёт другой человек. Сбор за&nbsp;неё&nbsp;— 17&nbsp;zł. Для супруга, родителей, детей, братьев и&nbsp;сестёр сбора нет.</span></li>
-            </ul>
-          </section>
-
-          <section class="sec" id="stoimost" aria-labelledby="stoimost-h">
-            <h2 id="stoimost-h">Сколько это стоит</h2>
-            <dl class="costs">
-              <div><dt>Сбор, если везвание о&nbsp;нём</dt><dd>сумма&nbsp;— в&nbsp;письме</dd></div>
-              <div><dt>Присяжный перевод</dt><dd>по&nbsp;цене переводчика</dd></div>
-              <div><dt>Доверенность на&nbsp;другого человека</dt><dd>17&nbsp;zł</dd></div>
-              <div><dt>Заказное письмо в&nbsp;ужонд</dt><dd>по&nbsp;тарифу почты</dd></div>
-              <div><dt>Письмо в&nbsp;ужонд через <span lang="pl">e-Doręczenia</span></dt><dd>0&nbsp;zł</dd></div>
-              <div><dt>Первый разбор письма в&nbsp;Formi</dt><dd>бесплатно</dd></div>
+          <h3 class="pick__h" id="oplata"><button class="pick__opt" type="button" id="o-oplata" aria-expanded="false" aria-controls="p-oplata"><span class="pl" lang="pl">opłata</span><span class="pick__t">Не&nbsp;оплачен сбор</span></button></h3>
+          <div class="pick__pane pane" id="p-oplata" role="region" aria-labelledby="o-oplata">
+            <p class="pane__d">Заявление подано, а&nbsp;сбор за&nbsp;него не&nbsp;оплачен.</p>
+            <dl class="facts">
+              <div><dt>Срок по&nbsp;закону</dt><dd>от&nbsp;7 до&nbsp;14&nbsp;дней <small>Ваш срок написан в&nbsp;письме и&nbsp;идёт со&nbsp;дня, когда вы&nbsp;его получили.</small></dd></div>
+              <div><dt>Если не&nbsp;оплатить</dt><dd>заявление вернут <small>Это можно обжаловать.</small></dd></div>
             </dl>
-          </section>
+            <h4 class="pane__h">Что делать</h4>
+            <ol class="steps">
+              <li><b>Найдите в&nbsp;письме сумму и&nbsp;куда платить</b></li>
+              <li><b>Оплатите и&nbsp;сохраните подтверждение</b></li>
+              <li><b>Передайте подтверждение в&nbsp;ужонд</b><span>Так, как сказано в&nbsp;письме, и&nbsp;до&nbsp;конца срока.</span></li>
+            </ol>
+          </div>
 
-          <section class="sec" id="oshibki" aria-labelledby="oshibki-h">
-            <h2 id="oshibki-h">Чего не&nbsp;делать</h2>
-            <ul class="rules">
-              <li><b>Не&nbsp;считайте срок от&nbsp;даты на&nbsp;письме</b><span>Он&nbsp;идёт со&nbsp;дня, когда письмо вам вручили.</span></li>
-              <li><b>Не&nbsp;оставляйте письмо на&nbsp;почте</b><span>Через 14&nbsp;дней оно считается вручённым, и&nbsp;срок идёт без вас.</span></li>
-              <li><b>Не&nbsp;отвечайте на&nbsp;обычную электронную почту ужонда</b><span>Такой ответ оставят без рассмотрения.</span></li>
-              <li><b>Не&nbsp;ждите письма в&nbsp;MOS</b><span>Через MOS ужонд с&nbsp;вами не&nbsp;переписывается. Везвание приходит на&nbsp;адрес, который вы&nbsp;указали.</span></li>
-              <li><b>Не&nbsp;отправляйте вместо себя другого человека, если зовут лично</b><span>Доверенность здесь не&nbsp;поможет.</span></li>
-              <li><b>Не&nbsp;молчите о&nbsp;переезде</b><span>Сообщите ужонду новый адрес. Иначе письмо уйдёт на&nbsp;старый и&nbsp;будет считаться вручённым.</span></li>
-            </ul>
-          </section>
+          <h3 class="pick__h" id="yavka"><button class="pick__opt" type="button" id="o-yavka" aria-expanded="false" aria-controls="p-yavka"><span class="pl" lang="pl">osobiste stawiennictwo</span><span class="pick__t">Нужно прийти лично</span></button></h3>
+          <div class="pick__pane pane" id="p-yavka" role="region" aria-labelledby="o-yavka">
+            <p class="pane__d">Показать паспорт, сдать отпечатки пальцев и&nbsp;образец подписи.</p>
+            <dl class="facts">
+              <div><dt>Срок по&nbsp;закону</dt><dd>не&nbsp;меньше 7&nbsp;дней <small>Когда прийти&nbsp;— написано в&nbsp;письме. Срок идёт со&nbsp;дня, когда вы&nbsp;его получили.</small></dd></div>
+              <div><dt>Если не&nbsp;прийти</dt><dd>дело прекратят <small>В&nbsp;законе есть исключения.</small></dd></div>
+            </dl>
+            <p class="pane__more hot">Самое строгое письмо: вместо вас прийти никто не&nbsp;может.</p>
+            <h4 class="pane__h">Что делать</h4>
+            <ol class="steps">
+              <li><b>Найдите в&nbsp;письме, когда и&nbsp;куда прийти</b></li>
+              <li><b>Возьмите паспорт</b><span>И&nbsp;то, что ещё перечислено в&nbsp;письме.</span></li>
+              <li><b>Придите сами</b><span>Доверенность здесь не&nbsp;поможет.</span></li>
+            </ol>
+          </div>
 
-          <section class="sec" id="formi" aria-labelledby="formi-h">
-            <h2 id="formi-h">Чем помогает Formi</h2>
-            <div class="does">
-              <div class="does__yes">
-                <h3>Что делаем</h3>
-                <ul>
-                  <li>Объясняем <span class="nb">по-русски</span>, что просит ужонд и&nbsp;какой это вид письма.</li>
-                  <li>Считаем последний день и&nbsp;напоминаем о&nbsp;нём заранее.</li>
-                  <li>Даём список: что собрать, оригинал или копия, что нести переводчику.</li>
-                  <li>Готовим сопроводительное письмо на&nbsp;польском&nbsp;— вы&nbsp;проверяете и&nbsp;подписываете.</li>
-                </ul>
-              </div>
-              <div class="does__no">
-                <h3>Чего не&nbsp;делаем</h3>
-                <ul>
-                  <li>Не&nbsp;подаём и&nbsp;не&nbsp;подписываем за&nbsp;вас: ответ в&nbsp;ужонд относите или отправляете вы.</li>
-                  <li>Не&nbsp;заменяем присяжного переводчика: наш перевод&nbsp;— чтобы вы&nbsp;поняли письмо.</li>
-                  <li>Не&nbsp;ходим вместо вас на&nbsp;личную явку.</li>
-                  <li>Не&nbsp;обещаем, каким будет решение ужонда и&nbsp;когда оно придёт.</li>
-                </ul>
-              </div>
+          <h3 class="pick__h" id="dokumenty"><button class="pick__opt" type="button" id="o-dokumenty" aria-expanded="false" aria-controls="p-dokumenty"><span class="pl" lang="pl">dokumenty</span><span class="pick__t">Нужны документы к&nbsp;делу</span></button></h3>
+          <div class="pick__pane pane" id="p-dokumenty" role="region" aria-labelledby="o-dokumenty">
+            <p class="pane__d">Бумаги, которые подтверждают то, что вы&nbsp;написали в&nbsp;заявлении.</p>
+            <dl class="facts">
+              <div><dt>Срок по&nbsp;закону</dt><dd>не&nbsp;меньше 14&nbsp;дней <small>Ваш срок написан в&nbsp;письме и&nbsp;идёт со&nbsp;дня, когда вы&nbsp;его получили.</small></dd></div>
+              <div><dt>Если не&nbsp;донести</dt><dd>решение примут по&nbsp;тем бумагам, что уже есть в&nbsp;деле</dd></div>
+            </dl>
+            <h4 class="pane__h">Что делать</h4>
+            <ol class="steps">
+              <li><b>Найдите в&nbsp;письме список документов</b><span>Оригиналы или копии&nbsp;— как там написано.</span></li>
+              <li><b>Документы не&nbsp;на&nbsp;польском отдайте присяжному переводчику</b></li>
+              <li><b>Напишите короткое письмо на&nbsp;польском</b><span>Номер дела, что прилагаете, дата и&nbsp;ваша подпись.</span></li>
+              <li><b>Передайте так, как сказано в&nbsp;письме</b><span>И&nbsp;сохраните подтверждение: квитанцию с&nbsp;почты или отметку ужонда на&nbsp;вашей копии.</span></li>
+            </ol>
+          </div>
+
+        </div>
+        <p class="pick__alt">Не&nbsp;уверены, какой у&nbsp;вас случай? <a class="t" href="#">Загрузите фото письма</a>&nbsp;— определим вид и&nbsp;посчитаем последний день.</p>
+      </section>
+
+      <section class="more" aria-labelledby="more-h">
+        <h2 id="more-h">Вопросы, общие для любого везвания</h2>
+        <div class="more__list">
+
+          <details class="fold" id="srok">
+            <summary>Как посчитать последний день</summary>
+            <div class="fold__in">
+              <p>Считают календарные дни&nbsp;— вместе с&nbsp;субботами, воскресеньями и&nbsp;праздниками.</p>
+              <ul class="rules">
+                <li><b>День, когда вы&nbsp;получили письмо, не&nbsp;считается</b><span>Первый день срока&nbsp;— следующий.</span></li>
+                <li><b>Последний день выпал на&nbsp;субботу, воскресенье или праздник</b><span>Он&nbsp;переносится на&nbsp;ближайший рабочий день.</span></li>
+                <li><b>Письмо лежало на&nbsp;почте, и&nbsp;вы&nbsp;его не&nbsp;забрали</b><span>Через 14&nbsp;дней хранения оно считается вручённым. Срок идёт, даже если письма вы&nbsp;не&nbsp;видели.</span></li>
+              </ul>
+              <figure class="cal">
+                <div role="img" aria-label="Пример: письмо получили во вторник, срок семь дней. Вторник не считается, среда — первый день, следующий вторник — седьмой и последний.">
+                  <ol class="cal__row" aria-hidden="true">
+                    <li class="cal__d is-off"><i>Вт</i><b>0</b></li>
+                    <li class="cal__d" style="--i:0"><i>Ср</i><b>1</b></li>
+                    <li class="cal__d" style="--i:1"><i>Чт</i><b>2</b></li>
+                    <li class="cal__d" style="--i:2"><i>Пт</i><b>3</b></li>
+                    <li class="cal__d" style="--i:3"><i>Сб</i><b>4</b></li>
+                    <li class="cal__d" style="--i:4"><i>Вс</i><b>5</b></li>
+                    <li class="cal__d" style="--i:5"><i>Пн</i><b>6</b></li>
+                    <li class="cal__d is-last" style="--i:6"><i>Вт</i><b>7</b></li>
+                  </ol>
+                </div>
+                <figcaption>Письмо получили во&nbsp;вторник, срок&nbsp;— 7&nbsp;дней. Этот вторник не&nbsp;считается, суббота и&nbsp;воскресенье считаются. Последний день&nbsp;— следующий вторник.</figcaption>
+              </figure>
+              <figure class="cal">
+                <div role="img" aria-label="Пример: седьмой день выпал на субботу. Последним днём становится понедельник.">
+                  <ol class="cal__row cal__row--we" aria-hidden="true">
+                    <li class="cal__d"><i>Пт</i><b>6</b></li>
+                    <li class="cal__d is-off is-x"><i>Сб</i><b>7</b></li>
+                    <li class="cal__d is-off"><i>Вс</i><b></b></li>
+                    <li class="cal__d is-last"><i>Пн</i><b>7</b></li>
+                  </ol>
+                </div>
+                <figcaption>Седьмой день выпал на&nbsp;субботу&nbsp;— последним днём становится понедельник.</figcaption>
+              </figure>
             </div>
-            <p>Если ужонд пишет, что условий для разрешения не&nbsp;хватает,&nbsp;— это уже спор о&nbsp;сути дела. Здесь мы&nbsp;советуем идти к&nbsp;юристу.</p>
-          </section>
+          </details>
 
-          <section class="final" id="razbor" aria-labelledby="final-h">
-            <h2 id="final-h">Везвание уже у&nbsp;вас? Разберём его вместе</h2>
-            <p>Загрузите фото письма или ответьте на&nbsp;несколько вопросов. Скажем <span class="nb">по-русски</span>, что просят, и&nbsp;посчитаем последний день.</p>
-            <div class="final__go">
-              <a class="btn" href="#">Разобрать ситуацию</a>
-              <a class="final__alt" href="#">Загрузить фото письма</a>
+          <details class="fold" id="otpravit">
+            <summary>Как передать ответ в&nbsp;ужонд</summary>
+            <div class="fold__in">
+              <p>Способ написан в&nbsp;самом везвании. Обычно это один из&nbsp;трёх.</p>
+              <ul class="rules">
+                <li><b>Принести в&nbsp;ужонд</b><span>Попросите отметку о&nbsp;приёме на&nbsp;вашей копии.</span></li>
+                <li><b>Отправить заказным письмом через <span lang="pl">Poczta Polska</span></b><span>Срок соблюдён, если письмо сдано на&nbsp;почту до&nbsp;конца последнего дня. Квитанцию сохраните.</span></li>
+                <li><b>Отправить на&nbsp;адрес ужонда в&nbsp;<span lang="pl">e-Doręczenia</span></b><span>Это бесплатно.</span></li>
+                <li><b>Не&nbsp;отвечайте на&nbsp;обычную электронную почту и&nbsp;через MOS</b><span>Ответ на&nbsp;<span class="nb">e-mail</span> оставят без рассмотрения. Через MOS ужонд с&nbsp;вами не&nbsp;переписывается.</span></li>
+              </ul>
             </div>
-            <p class="pnote">Первый разбор&nbsp;— бесплатно. Мы&nbsp;частный сервис, не&nbsp;ужонд.</p>
-          </section>
+          </details>
 
-          <section class="sec src" id="istochniki" aria-labelledby="istochniki-h">
-            <h2 id="istochniki-h">Откуда эти сведения</h2>
-            <p>Из&nbsp;законов и&nbsp;с&nbsp;официальных страниц. Все они на&nbsp;польском.</p>
-            <ul class="src__list">
-              <li><a href="https://api.sejm.gov.pl/eli/acts/DU/1960/168/text/U/D19600168Lj.pdf" rel="noopener" lang="pl">Kodeks postępowania administracyjnego</a><span>Как считают сроки и&nbsp;вручают письма, формальные недостатки, оплата сбора: art.&nbsp;41, 44, 57, 63, 64, 261.</span></li>
-              <li><a href="https://api.sejm.gov.pl/eli/acts/DU/2013/1650/text/U/D20131650Lj.pdf" rel="noopener" lang="pl">Ustawa o&nbsp;cudzoziemcach</a><span>Личная явка, документы к&nbsp;делу, присяжный перевод: art.&nbsp;8, 106e, 106f, 106i.</span></li>
-              <li><a href="https://www.gov.pl/web/udsc/mos-qa" rel="noopener">UdSC: вопросы и&nbsp;ответы о&nbsp;MOS</a><span>Через MOS с&nbsp;ужондом не&nbsp;переписываются.</span></li>
-              <li><a href="https://www.gov.pl/web/uw-mazowiecki/uzupelnianie-brakujacych-dokumentow-w-sprawie-pobyt-czasowy" rel="noopener">Mazowiecki Urząd Wojewódzki: как донести документы</a><span>Как принимает бумаги ужонд в&nbsp;Варшаве.</span></li>
-              <li><a href="https://www.gov.pl/web/e-doreczenia/dla-obywatela" rel="noopener">gov.pl: e-Doręczenia для граждан</a><span>Письмо в&nbsp;ужонд&nbsp;— бесплатно.</span></li>
-              <li><a href="https://api.sejm.gov.pl/eli/acts/DU/2026/1395/text.pdf" rel="noopener" lang="pl">Ustawa o&nbsp;opłacie skarbowej</a><span>Сбор за&nbsp;доверенность.</span></li>
-            </ul>
-            <p>Факты сверены с&nbsp;источниками <span class="nb">21–22 декабря</span> 2026&nbsp;года.</p>
-            <p class="src__who">Фото и&nbsp;имя специалиста появятся здесь</p>
-            <p>Это общее объяснение, а&nbsp;не&nbsp;юридическая консультация. Точный срок и&nbsp;требования&nbsp;— в&nbsp;вашем письме.</p>
-            <p class="next"><a href="../../../ru/#how">Как Formi ведёт дело от&nbsp;письма до&nbsp;решения</a></p>
-          </section>
+          <details class="fold" id="prilozhit">
+            <summary>Что приложить и&nbsp;сколько это стоит</summary>
+            <div class="fold__in">
+              <ul class="todo docs">
+                <li><b>Сопроводительное письмо на&nbsp;польском</b><span>С&nbsp;номером дела и&nbsp;вашей подписью.</span></li>
+                <li><b>Документы из&nbsp;списка в&nbsp;везвании</b><span>Оригиналы или копии&nbsp;— как написано в&nbsp;письме.</span></li>
+                <li><b>Присяжный перевод</b><span>К&nbsp;каждому документу не&nbsp;на&nbsp;польском.</span></li>
+                <li><b>Подтверждение оплаты</b><span>Если просили оплатить сбор.</span></li>
+                <li><b>Доверенность</b><span>Если ответ за&nbsp;вас подаёт другой человек. Для супруга, родителей, детей, братьев и&nbsp;сестёр сбора за&nbsp;неё нет.</span></li>
+              </ul>
+              <h3 class="fold__h">Сколько это стоит</h3>
+              <dl class="costs">
+                <div><dt>Сбор, если везвание о&nbsp;нём</dt><dd>сумма&nbsp;— в&nbsp;письме</dd></div>
+                <div><dt>Присяжный перевод</dt><dd>по&nbsp;цене переводчика</dd></div>
+                <div><dt>Доверенность на&nbsp;другого человека</dt><dd>17&nbsp;zł</dd></div>
+                <div><dt>Заказное письмо в&nbsp;ужонд</dt><dd>по&nbsp;тарифу почты</dd></div>
+                <div><dt>Письмо в&nbsp;ужонд через <span lang="pl">e-Doręczenia</span></dt><dd>0&nbsp;zł</dd></div>
+                <div><dt>Первый разбор письма в&nbsp;Formi</dt><dd>бесплатно</dd></div>
+              </dl>
+            </div>
+          </details>
+
+          <details class="fold" id="oshibki">
+            <summary>Чего не&nbsp;делать</summary>
+            <div class="fold__in">
+              <ul class="rules">
+                <li><b>Не&nbsp;считайте срок от&nbsp;даты на&nbsp;письме</b><span>Он&nbsp;идёт со&nbsp;дня, когда письмо вам вручили.</span></li>
+                <li><b>Не&nbsp;оставляйте письмо на&nbsp;почте</b><span>Через 14&nbsp;дней оно считается вручённым, и&nbsp;срок идёт без вас.</span></li>
+                <li><b>Не&nbsp;ждите письма в&nbsp;MOS</b><span>Везвание приходит на&nbsp;адрес, который вы&nbsp;указали.</span></li>
+                <li><b>Не&nbsp;молчите о&nbsp;переезде</b><span>Сообщите ужонду новый адрес. Иначе письмо уйдёт на&nbsp;старый и&nbsp;будет считаться вручённым.</span></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="fold" id="formi">
+            <summary>Что делает и&nbsp;чего не&nbsp;делает Formi</summary>
+            <div class="fold__in">
+              <div class="does">
+                <div class="does__yes">
+                  <h3>Что делаем</h3>
+                  <ul>
+                    <li>Объясняем <span class="nb">по-русски</span>, что просит ужонд и&nbsp;какой это вид письма.</li>
+                    <li>Считаем последний день и&nbsp;напоминаем о&nbsp;нём заранее.</li>
+                    <li>Даём список: что собрать, оригинал или копия, что нести переводчику.</li>
+                    <li>Готовим сопроводительное письмо на&nbsp;польском&nbsp;— вы&nbsp;проверяете и&nbsp;подписываете.</li>
+                  </ul>
+                </div>
+                <div class="does__no">
+                  <h3>Чего не&nbsp;делаем</h3>
+                  <ul>
+                    <li>Не&nbsp;подаём и&nbsp;не&nbsp;подписываем за&nbsp;вас: ответ в&nbsp;ужонд относите или отправляете вы.</li>
+                    <li>Не&nbsp;заменяем присяжного переводчика: наш перевод&nbsp;— чтобы вы&nbsp;поняли письмо.</li>
+                    <li>Не&nbsp;ходим вместо вас на&nbsp;личную явку.</li>
+                    <li>Не&nbsp;обещаем, каким будет решение ужонда и&nbsp;когда оно придёт.</li>
+                  </ul>
+                </div>
+              </div>
+              <p>Если ужонд пишет, что условий для разрешения не&nbsp;хватает,&nbsp;— это уже спор о&nbsp;сути дела. Здесь мы&nbsp;советуем идти к&nbsp;юристу.</p>
+            </div>
+          </details>
+
+          <details class="fold" id="istochniki">
+            <summary>Откуда эти сведения</summary>
+            <div class="fold__in">
+              <p>Из&nbsp;законов и&nbsp;с&nbsp;официальных страниц. Все они на&nbsp;польском.</p>
+              <ul class="src__list">
+                <li><a href="https://api.sejm.gov.pl/eli/acts/DU/1960/168/text/U/D19600168Lj.pdf" rel="noopener" lang="pl">Kodeks postępowania administracyjnego</a><span>Как считают сроки и&nbsp;вручают письма, формальные недостатки, оплата сбора: art.&nbsp;41, 44, 57, 63, 64, 261.</span></li>
+                <li><a href="https://api.sejm.gov.pl/eli/acts/DU/2013/1650/text/U/D20131650Lj.pdf" rel="noopener" lang="pl">Ustawa o&nbsp;cudzoziemcach</a><span>Личная явка, документы к&nbsp;делу, присяжный перевод: art.&nbsp;8, 106e, 106f, 106i.</span></li>
+                <li><a href="https://www.gov.pl/web/udsc/mos-qa" rel="noopener">UdSC: вопросы и&nbsp;ответы о&nbsp;MOS</a><span>Через MOS с&nbsp;ужондом не&nbsp;переписываются.</span></li>
+                <li><a href="https://www.gov.pl/web/uw-mazowiecki/uzupelnianie-brakujacych-dokumentow-w-sprawie-pobyt-czasowy" rel="noopener">Mazowiecki Urząd Wojewódzki: как донести документы</a><span>Как принимает бумаги ужонд в&nbsp;Варшаве.</span></li>
+                <li><a href="https://www.gov.pl/web/e-doreczenia/dla-obywatela" rel="noopener">gov.pl: e-Doręczenia для граждан</a><span>Письмо в&nbsp;ужонд&nbsp;— бесплатно.</span></li>
+                <li><a href="https://api.sejm.gov.pl/eli/acts/DU/2026/1395/text.pdf" rel="noopener" lang="pl">Ustawa o&nbsp;opłacie skarbowej</a><span>Сбор за&nbsp;доверенность.</span></li>
+              </ul>
+              <p>Факты сверены с&nbsp;источниками <span class="nb">21–22 декабря</span> 2026&nbsp;года.</p>
+              <p class="src__who">Фото и&nbsp;имя специалиста появятся здесь</p>
+            </div>
+          </details>
+
+        </div>
+      </section>
+
+      <section class="final" id="razbor" aria-labelledby="final-h">
+        <h2 id="final-h">Везвание уже у&nbsp;вас? Разберём его вместе</h2>
+        <p>Загрузите фото письма или ответьте на&nbsp;несколько вопросов. Скажем <span class="nb">по-русски</span>, что просят, и&nbsp;посчитаем последний день.</p>
+        <div class="final__go">
+          <a class="btn" href="#">Разобрать ситуацию</a>
+          <a class="final__alt" href="#">Загрузить фото письма</a>
+        </div>
+        <p class="pnote">Первый разбор&nbsp;— бесплатно. Мы&nbsp;частный сервис, не&nbsp;ужонд.</p>
+      </section>
+
+      <div class="tail">
+        <p>Это общее объяснение, а&nbsp;не&nbsp;юридическая консультация. Точный срок и&nbsp;требования&nbsp;— в&nbsp;вашем письме.</p>
+        <div class="next">
+          <a href="../../../ru/pisma/">Другое письмо из&nbsp;ужонда</a>
+          <a href="../../../ru/#how">Как Formi ведёт дело от&nbsp;письма до&nbsp;решения</a>
         </div>
       </div>
     </div>
@@ -738,6 +779,7 @@ html.lenis body {
     <nav class="ftr__nav" aria-label="Страницы сайта">
       <a href="../../../ru/">Главная</a>
       <a href="../../../ru/#how">Как это работает</a>
+      <a href="../../../ru/pisma/">Письма из&nbsp;ужонда</a>
       <a href="#top">Письмо-вызов (везвание)</a>
     </nav>
     <p class="ftr__note">Тексты сайта&nbsp;— общее объяснение, а&nbsp;не&nbsp;юридическая консультация. Formi, 2026</p>
@@ -858,38 +900,69 @@ html.lenis body {
     document.head.appendChild(s);
   })();
 
-  /* Внутренняя страница: оглавление, счёт дней на примере, нижняя полоса у последней плашки */
+  /* Внутренняя страница: выбор своего случая, раскрывающиеся вопросы, счёт дней на примере, нижняя полоса у последней плашки */
   (function () {
-    // «На этой странице»: на телефоне раскрывается по нажатию, на компьютере открыто всегда
-    var toc = document.querySelector('.toc');
-    if (toc && window.matchMedia) {
-      var wide = matchMedia('(min-width:1040px)');
-      var sum = toc.querySelector('summary');
-      // на компьютере заголовок списка — просто подпись: его нельзя ни нажать, ни выбрать с клавиатуры
-      var sync = function () { toc.open = wide.matches; sum.tabIndex = wide.matches ? -1 : 0; };
-      toc.addEventListener('toggle', function () { if (wide.matches && !toc.open) toc.open = true; });
-      sync();
-      if (wide.addEventListener) wide.addEventListener('change', sync); else wide.addListener(sync);
-      // на телефоне после перехода к разделу список сворачивается
-      toc.addEventListener('click', function (e) { if (e.target.closest('a') && !wide.matches) toc.open = false; });
-      // на компьютере подсвечен раздел, который человек сейчас читает
-      var links = [].slice.call(toc.querySelectorAll('a'));
-      var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-      var cur = null, wait = false;
-      var spy = function () {
-        wait = false;
-        var on = null;
-        for (var i = 0; i < secs.length; i++) if (secs[i] && secs[i].getBoundingClientRect().top <= Math.max(160, window.innerHeight * .35)) on = links[i];
-        if (on === cur) return;
-        if (cur) cur.removeAttribute('aria-current');
-        if (on) on.setAttribute('aria-current', 'true');
-        cur = on;
+    var wide = window.matchMedia ? matchMedia('(min-width:901px)') : null;
+    var isWide = function () { return !!(wide && wide.matches); };
+    var toY = function (y) {
+      var smooth = document.documentElement.classList.contains('anim');
+      if (window.formiLenis) window.formiLenis.scrollTo(y, { immediate: !smooth });
+      else window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
+    };
+
+    // Выбор своего случая: открыт один ответ. На телефоне он раскрывается под нажатой строкой, на компьютере — справа.
+    [].forEach.call(document.querySelectorAll('.pick'), function (pick) {
+      var opts = [].slice.call(pick.querySelectorAll('.pick__opt'));
+      if (!opts.length) return;
+      var paneOf = function (o) { return document.getElementById(o.getAttribute('aria-controls')); };
+      var isOpen = function (o) { return o.getAttribute('aria-expanded') === 'true'; };
+      var set = function (o, on) { o.setAttribute('aria-expanded', on ? 'true' : 'false'); paneOf(o).classList.toggle('is-open', on); };
+      var openOnly = function (o) { opts.forEach(function (x) { set(x, x === o); }); };
+      var anyOpen = function () { return opts.some(isOpen); };
+
+      opts.forEach(function (o) {
+        o.addEventListener('click', function () {
+          if (isOpen(o)) {
+            if (!isWide()) set(o, false);          // на компьютере один ответ открыт всегда
+            return;
+          }
+          // строка, которую нажали, остаётся под пальцем, даже если выше закрылся длинный ответ
+          var before = o.getBoundingClientRect().top;
+          openOnly(o);
+          var shift = o.getBoundingClientRect().top - before;
+          if (shift && !isWide()) window.scrollBy(0, shift);
+          // на компьютере ответ стоит справа от верха списка: если его начало ушло под шапку, возвращаем его на экран
+          if (isWide()) {
+            var top = paneOf(o).getBoundingClientRect().top, min = 108;
+            if (top < min) toY(window.scrollY + top - min);
+          }
+        });
+      });
+
+      // адрес с меткой случая (…#odmowa) сразу открывает его
+      var fromHash = function () {
+        var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+        var o = el && el.classList.contains('pick__h') && pick.contains(el) ? el.querySelector('.pick__opt') : null;
+        if (o) openOnly(o);
+        return !!o;
       };
-      window.addEventListener('scroll', function () { if (!wait) { wait = true; requestAnimationFrame(spy); } }, { passive: true });
-      spy();
-    }
+      var fill = function () { if (isWide() && !anyOpen()) openOnly(opts[0]); };
+      fromHash();
+      fill();
+      window.addEventListener('hashchange', fromHash);
+      if (wide) { if (wide.addEventListener) wide.addEventListener('change', fill); else wide.addListener(fill); }
+    });
+
+    // адрес с меткой закрытого вопроса (…#srok) раскрывает его
+    var openFold = function () {
+      var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === 'DETAILS') el.open = true;
+    };
+    openFold();
+    window.addEventListener('hashchange', openFold);
+
     var io = 'IntersectionObserver' in window;
-    // счёт дней: отсчитывается один раз, когда пример доехал до экрана
+    // счёт дней: отсчитывается один раз, когда пример показался на экране
     [].forEach.call(document.querySelectorAll('.cal'), function (c) {
       if (!io) { c.classList.add('is-on'); return; }
       var o = new IntersectionObserver(function (e) {
